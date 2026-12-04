@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es-AR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ventriculOS · Acoplamiento ventrículo-arterial</title>
+    <meta
+      name="description"
+      content="Acoplamiento ventrículo-arterial al pie de la cama: Ea, Ees, fenotipo hemodinámico y qué mover, en menos de un minuto."
+    />
+    <meta name="theme-color" content="#0f4a3c" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ventriculOS" />
+    <meta name="application-name" content="ventriculOS" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta property="og:title" content="ventriculOS · Acoplamiento ventrículo-arterial" />
+    <meta
+      property="og:description"
+      content="Seis datos del ecógrafo y el monitor. Fenotipo y palancas al instante."
+    />
+    <meta property="og:image" content="/og.jpg" />
+    <script>
+      // Apply the saved theme before first paint so the night shift never gets a white flash.
+      try {
+        var t = localStorage.getItem('ventriculos.theme')
+        var dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').content = '#071f19'
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>ventriculOS necesita JavaScript para calcular.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

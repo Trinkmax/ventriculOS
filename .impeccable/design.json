@@ -1,0 +1,1677 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: ventriculOS",
+  "extensions": {
+    "colorMeta": {
+      "shell": {
+        "role": "primary",
+        "displayName": "Verde de formulario",
+        "canonical": "#0f4a3c",
+        "tonalRamp": [
+          "oklch(15% 0.021 173)",
+          "oklch(27% 0.035 173)",
+          "oklch(39% 0.049 173)",
+          "oklch(51% 0.063 173)",
+          "oklch(63% 0.064 173)",
+          "oklch(75% 0.056 173)",
+          "oklch(86% 0.043 173)",
+          "oklch(95% 0.033 173)"
+        ]
+      },
+      "shell-hi": {
+        "role": "primary",
+        "displayName": "Verde de formulario, hover",
+        "canonical": "#17604e",
+        "tonalRamp": [
+          "oklch(15% 0.025 172)",
+          "oklch(27% 0.042 172)",
+          "oklch(39% 0.058 172)",
+          "oklch(51% 0.075 172)",
+          "oklch(63% 0.076 172)",
+          "oklch(75% 0.067 172)",
+          "oklch(86% 0.052 172)",
+          "oklch(95% 0.039 172)"
+        ]
+      },
+      "shell-lo": {
+        "role": "primary",
+        "displayName": "Verde de formulario, activo",
+        "canonical": "#0a372c",
+        "tonalRamp": [
+          "oklch(15% 0.017 173)",
+          "oklch(27% 0.028 173)",
+          "oklch(39% 0.040 173)",
+          "oklch(51% 0.051 173)",
+          "oklch(63% 0.052 173)",
+          "oklch(75% 0.045 173)",
+          "oklch(86% 0.035 173)",
+          "oklch(95% 0.027 173)"
+        ]
+      },
+      "shell-rule": {
+        "role": "primary",
+        "displayName": "Filete del armazón",
+        "canonical": "#2a6957",
+        "tonalRamp": [
+          "oklch(15% 0.024 172)",
+          "oklch(27% 0.039 172)",
+          "oklch(39% 0.055 172)",
+          "oklch(51% 0.070 172)",
+          "oklch(63% 0.071 172)",
+          "oklch(75% 0.063 172)",
+          "oklch(86% 0.048 172)",
+          "oklch(95% 0.037 172)"
+        ]
+      },
+      "on-shell": {
+        "role": "primary",
+        "displayName": "Texto sobre el armazón",
+        "canonical": "#f2f8f4",
+        "tonalRamp": [
+          "oklch(15% 0.003 157)",
+          "oklch(27% 0.005 157)",
+          "oklch(39% 0.006 157)",
+          "oklch(51% 0.008 157)",
+          "oklch(63% 0.008 157)",
+          "oklch(75% 0.007 157)",
+          "oklch(86% 0.006 157)",
+          "oklch(95% 0.004 157)"
+        ]
+      },
+      "on-shell-dim": {
+        "role": "primary",
+        "displayName": "Texto tenue sobre el armazón",
+        "canonical": "#a9c9bd",
+        "tonalRamp": [
+          "oklch(15% 0.013 171)",
+          "oklch(27% 0.021 171)",
+          "oklch(39% 0.029 171)",
+          "oklch(51% 0.038 171)",
+          "oklch(63% 0.038 171)",
+          "oklch(75% 0.034 171)",
+          "oklch(86% 0.026 171)",
+          "oklch(95% 0.020 171)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Mesa",
+        "canonical": "#e9f0ec",
+        "tonalRamp": [
+          "oklch(15% 0.003 161)",
+          "oklch(27% 0.005 161)",
+          "oklch(39% 0.007 161)",
+          "oklch(51% 0.009 161)",
+          "oklch(63% 0.009 161)",
+          "oklch(75% 0.008 161)",
+          "oklch(86% 0.006 161)",
+          "oklch(95% 0.005 161)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Hoja",
+        "canonical": "#fbfdfb",
+        "tonalRamp": [
+          "oklch(15% 0.001 146)",
+          "oklch(27% 0.002 146)",
+          "oklch(39% 0.003 146)",
+          "oklch(51% 0.003 146)",
+          "oklch(63% 0.003 146)",
+          "oklch(75% 0.003 146)",
+          "oklch(86% 0.002 146)",
+          "oklch(95% 0.002 146)"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Papel, segundo paso",
+        "canonical": "#f0f5f2",
+        "tonalRamp": [
+          "oklch(15% 0.002 160)",
+          "oklch(27% 0.004 160)",
+          "oklch(39% 0.005 160)",
+          "oklch(51% 0.007 160)",
+          "oklch(63% 0.007 160)",
+          "oklch(75% 0.006 160)",
+          "oklch(86% 0.004 160)",
+          "oklch(95% 0.003 160)"
+        ]
+      },
+      "surface-3": {
+        "role": "neutral",
+        "displayName": "Papel, tercer paso",
+        "canonical": "#e3ebe6",
+        "tonalRamp": [
+          "oklch(15% 0.004 159)",
+          "oklch(27% 0.006 159)",
+          "oklch(39% 0.008 159)",
+          "oklch(51% 0.011 159)",
+          "oklch(63% 0.011 159)",
+          "oklch(75% 0.009 159)",
+          "oklch(86% 0.007 159)",
+          "oklch(95% 0.006 159)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filete impreso",
+        "canonical": "#d2dfd8",
+        "tonalRamp": [
+          "oklch(15% 0.006 163)",
+          "oklch(27% 0.009 163)",
+          "oklch(39% 0.013 163)",
+          "oklch(51% 0.017 163)",
+          "oklch(63% 0.017 163)",
+          "oklch(75% 0.015 163)",
+          "oklch(86% 0.011 163)",
+          "oklch(95% 0.009 163)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Filete fuerte",
+        "canonical": "#a9bfb4",
+        "tonalRamp": [
+          "oklch(15% 0.009 164)",
+          "oklch(27% 0.016 164)",
+          "oklch(39% 0.022 164)",
+          "oklch(51% 0.028 164)",
+          "oklch(63% 0.029 164)",
+          "oklch(75% 0.025 164)",
+          "oklch(86% 0.019 164)",
+          "oklch(95% 0.015 164)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Borde de entrada",
+        "canonical": "#7d968a",
+        "tonalRamp": [
+          "oklch(15% 0.011 165)",
+          "oklch(27% 0.018 165)",
+          "oklch(39% 0.026 165)",
+          "oklch(51% 0.033 165)",
+          "oklch(63% 0.033 165)",
+          "oklch(75% 0.029 165)",
+          "oklch(86% 0.023 165)",
+          "oklch(95% 0.017 165)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta de formulario",
+        "canonical": "#10241d",
+        "tonalRamp": [
+          "oklch(15% 0.010 169)",
+          "oklch(27% 0.016 169)",
+          "oklch(39% 0.023 169)",
+          "oklch(51% 0.029 169)",
+          "oklch(63% 0.030 169)",
+          "oklch(75% 0.026 169)",
+          "oklch(86% 0.020 169)",
+          "oklch(95% 0.015 169)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta secundaria",
+        "canonical": "#3d564c",
+        "tonalRamp": [
+          "oklch(15% 0.011 168)",
+          "oklch(27% 0.019 168)",
+          "oklch(39% 0.027 168)",
+          "oklch(51% 0.034 168)",
+          "oklch(63% 0.035 168)",
+          "oklch(75% 0.030 168)",
+          "oklch(86% 0.023 168)",
+          "oklch(95% 0.018 168)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Tinta de etiqueta",
+        "canonical": "#536c61",
+        "tonalRamp": [
+          "oklch(15% 0.011 166)",
+          "oklch(27% 0.019 166)",
+          "oklch(39% 0.026 166)",
+          "oklch(51% 0.034 166)",
+          "oklch(63% 0.034 166)",
+          "oklch(75% 0.030 166)",
+          "oklch(86% 0.023 166)",
+          "oklch(95% 0.018 166)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Verde de gorra",
+        "canonical": "#86e05e",
+        "tonalRamp": [
+          "oklch(15% 0.062 137)",
+          "oklch(27% 0.103 137)",
+          "oklch(39% 0.144 137)",
+          "oklch(51% 0.185 137)",
+          "oklch(63% 0.187 137)",
+          "oklch(75% 0.164 137)",
+          "oklch(86% 0.127 137)",
+          "oklch(95% 0.096 137)"
+        ]
+      },
+      "action-hi": {
+        "role": "primary",
+        "displayName": "Verde de gorra, hover",
+        "canonical": "#9aec77",
+        "tonalRamp": [
+          "oklch(15% 0.057 137)",
+          "oklch(27% 0.094 137)",
+          "oklch(39% 0.132 137)",
+          "oklch(51% 0.169 137)",
+          "oklch(63% 0.171 137)",
+          "oklch(75% 0.150 137)",
+          "oklch(86% 0.116 137)",
+          "oklch(95% 0.088 137)"
+        ]
+      },
+      "action-lo": {
+        "role": "primary",
+        "displayName": "Verde de gorra, presionado",
+        "canonical": "#6fce46",
+        "tonalRamp": [
+          "oklch(15% 0.064 138)",
+          "oklch(27% 0.107 138)",
+          "oklch(39% 0.149 138)",
+          "oklch(51% 0.191 138)",
+          "oklch(63% 0.194 138)",
+          "oklch(75% 0.170 138)",
+          "oklch(86% 0.131 138)",
+          "oklch(95% 0.100 138)"
+        ]
+      },
+      "on-action": {
+        "role": "primary",
+        "displayName": "Texto sobre acción",
+        "canonical": "#072a1f",
+        "tonalRamp": [
+          "oklch(15% 0.015 168)",
+          "oklch(27% 0.025 168)",
+          "oklch(39% 0.035 168)",
+          "oklch(51% 0.044 168)",
+          "oklch(63% 0.045 168)",
+          "oklch(75% 0.039 168)",
+          "oklch(86% 0.030 168)",
+          "oklch(95% 0.023 168)"
+        ]
+      },
+      "action-edge": {
+        "role": "primary",
+        "displayName": "Borde de acción",
+        "canonical": "#0f4a3c",
+        "tonalRamp": [
+          "oklch(15% 0.021 173)",
+          "oklch(27% 0.035 173)",
+          "oklch(39% 0.049 173)",
+          "oklch(51% 0.063 173)",
+          "oklch(63% 0.064 173)",
+          "oklch(75% 0.056 173)",
+          "oklch(86% 0.043 173)",
+          "oklch(95% 0.033 173)"
+        ]
+      },
+      "art": {
+        "role": "secondary",
+        "displayName": "Rojo arterial",
+        "canonical": "#cf3a2f",
+        "tonalRamp": [
+          "oklch(15% 0.062 29)",
+          "oklch(27% 0.103 29)",
+          "oklch(39% 0.144 29)",
+          "oklch(51% 0.185 29)",
+          "oklch(63% 0.188 29)",
+          "oklch(75% 0.165 29)",
+          "oklch(86% 0.127 29)",
+          "oklch(95% 0.096 29)"
+        ]
+      },
+      "art-wash": {
+        "role": "secondary",
+        "displayName": "Lavado arterial",
+        "canonical": "rgb(207 58 47 / 0.1)",
+        "tonalRamp": [
+          "oklch(15% 0.062 29)",
+          "oklch(27% 0.103 29)",
+          "oklch(39% 0.144 29)",
+          "oklch(51% 0.185 29)",
+          "oklch(63% 0.188 29)",
+          "oklch(75% 0.165 29)",
+          "oklch(86% 0.127 29)",
+          "oklch(95% 0.096 29)"
+        ]
+      },
+      "ven": {
+        "role": "secondary",
+        "displayName": "Azul de birome",
+        "canonical": "#2f5fd0",
+        "tonalRamp": [
+          "oklch(15% 0.061 264)",
+          "oklch(27% 0.101 264)",
+          "oklch(39% 0.140 264)",
+          "oklch(51% 0.180 264)",
+          "oklch(63% 0.183 264)",
+          "oklch(75% 0.160 264)",
+          "oklch(86% 0.124 264)",
+          "oklch(95% 0.094 264)"
+        ]
+      },
+      "ven-wash": {
+        "role": "secondary",
+        "displayName": "Lavado azul",
+        "canonical": "rgb(47 95 208 / 0.1)",
+        "tonalRamp": [
+          "oklch(15% 0.061 264)",
+          "oklch(27% 0.101 264)",
+          "oklch(39% 0.140 264)",
+          "oklch(51% 0.180 264)",
+          "oklch(63% 0.183 264)",
+          "oklch(75% 0.160 264)",
+          "oklch(86% 0.124 264)",
+          "oklch(95% 0.094 264)"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Estado bien, texto",
+        "canonical": "#0f6b4a",
+        "tonalRamp": [
+          "oklch(15% 0.032 163)",
+          "oklch(27% 0.053 163)",
+          "oklch(39% 0.075 163)",
+          "oklch(51% 0.096 163)",
+          "oklch(63% 0.097 163)",
+          "oklch(75% 0.085 163)",
+          "oklch(86% 0.066 163)",
+          "oklch(95% 0.050 163)"
+        ]
+      },
+      "ok-bg": {
+        "role": "tertiary",
+        "displayName": "Estado bien, fondo",
+        "canonical": "#dff3e8",
+        "tonalRamp": [
+          "oklch(15% 0.009 162)",
+          "oklch(27% 0.014 162)",
+          "oklch(39% 0.020 162)",
+          "oklch(51% 0.025 162)",
+          "oklch(63% 0.026 162)",
+          "oklch(75% 0.022 162)",
+          "oklch(86% 0.017 162)",
+          "oklch(95% 0.013 162)"
+        ]
+      },
+      "ok-mark": {
+        "role": "tertiary",
+        "displayName": "Estado bien, marca",
+        "canonical": "#1f9d6c",
+        "tonalRamp": [
+          "oklch(15% 0.043 161)",
+          "oklch(27% 0.071 161)",
+          "oklch(39% 0.099 161)",
+          "oklch(51% 0.127 161)",
+          "oklch(63% 0.129 161)",
+          "oklch(75% 0.113 161)",
+          "oklch(86% 0.087 161)",
+          "oklch(95% 0.066 161)"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Ámbar de resaltador, texto",
+        "canonical": "#7a4f00",
+        "tonalRamp": [
+          "oklch(15% 0.033 73)",
+          "oklch(27% 0.054 73)",
+          "oklch(39% 0.076 73)",
+          "oklch(51% 0.097 73)",
+          "oklch(63% 0.099 73)",
+          "oklch(75% 0.087 73)",
+          "oklch(86% 0.067 73)",
+          "oklch(95% 0.051 73)"
+        ]
+      },
+      "warn-bg": {
+        "role": "tertiary",
+        "displayName": "Ámbar de resaltador, fondo",
+        "canonical": "#fdeeb8",
+        "tonalRamp": [
+          "oklch(15% 0.024 94)",
+          "oklch(27% 0.039 94)",
+          "oklch(39% 0.055 94)",
+          "oklch(51% 0.070 94)",
+          "oklch(63% 0.071 94)",
+          "oklch(75% 0.062 94)",
+          "oklch(86% 0.048 94)",
+          "oklch(95% 0.037 94)"
+        ]
+      },
+      "warn-mark": {
+        "role": "tertiary",
+        "displayName": "Ámbar de resaltador, marca",
+        "canonical": "#d99a00",
+        "tonalRamp": [
+          "oklch(15% 0.050 79)",
+          "oklch(27% 0.083 79)",
+          "oklch(39% 0.116 79)",
+          "oklch(51% 0.149 79)",
+          "oklch(63% 0.151 79)",
+          "oklch(75% 0.133 79)",
+          "oklch(86% 0.102 79)",
+          "oklch(95% 0.078 79)"
+        ]
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Naranja quemado, texto",
+        "canonical": "#9c3a08",
+        "tonalRamp": [
+          "oklch(15% 0.047 42)",
+          "oklch(27% 0.078 42)",
+          "oklch(39% 0.109 42)",
+          "oklch(51% 0.139 42)",
+          "oklch(63% 0.141 42)",
+          "oklch(75% 0.124 42)",
+          "oklch(86% 0.096 42)",
+          "oklch(95% 0.073 42)"
+        ]
+      },
+      "bad-bg": {
+        "role": "tertiary",
+        "displayName": "Naranja quemado, fondo",
+        "canonical": "#fde0cc",
+        "tonalRamp": [
+          "oklch(15% 0.014 57)",
+          "oklch(27% 0.023 57)",
+          "oklch(39% 0.032 57)",
+          "oklch(51% 0.041 57)",
+          "oklch(63% 0.042 57)",
+          "oklch(75% 0.037 57)",
+          "oklch(86% 0.028 57)",
+          "oklch(95% 0.021 57)"
+        ]
+      },
+      "bad-mark": {
+        "role": "tertiary",
+        "displayName": "Naranja quemado, marca",
+        "canonical": "#d9590f",
+        "tonalRamp": [
+          "oklch(15% 0.059 44)",
+          "oklch(27% 0.097 44)",
+          "oklch(39% 0.136 44)",
+          "oklch(51% 0.174 44)",
+          "oklch(63% 0.177 44)",
+          "oklch(75% 0.155 44)",
+          "oklch(86% 0.120 44)",
+          "oklch(95% 0.091 44)"
+        ]
+      },
+      "zone-coupled": {
+        "role": "tertiary",
+        "displayName": "Zona acoplado",
+        "canonical": "rgb(31 157 108 / 0.13)",
+        "tonalRamp": [
+          "oklch(15% 0.043 161)",
+          "oklch(27% 0.071 161)",
+          "oklch(39% 0.099 161)",
+          "oklch(51% 0.127 161)",
+          "oklch(63% 0.129 161)",
+          "oklch(75% 0.113 161)",
+          "oklch(86% 0.087 161)",
+          "oklch(95% 0.066 161)"
+        ]
+      },
+      "zone-vasoplegia": {
+        "role": "tertiary",
+        "displayName": "Zona vasoplejía",
+        "canonical": "rgb(47 95 208 / 0.1)",
+        "tonalRamp": [
+          "oklch(15% 0.061 264)",
+          "oklch(27% 0.101 264)",
+          "oklch(39% 0.140 264)",
+          "oklch(51% 0.180 264)",
+          "oklch(63% 0.183 264)",
+          "oklch(75% 0.160 264)",
+          "oklch(86% 0.124 264)",
+          "oklch(95% 0.094 264)"
+        ]
+      },
+      "zone-mixed": {
+        "role": "tertiary",
+        "displayName": "Zona mixta",
+        "canonical": "rgb(126 87 194 / 0.12)",
+        "tonalRamp": [
+          "oklch(15% 0.054 298)",
+          "oklch(27% 0.089 298)",
+          "oklch(39% 0.124 298)",
+          "oklch(51% 0.159 298)",
+          "oklch(63% 0.162 298)",
+          "oklch(75% 0.142 298)",
+          "oklch(86% 0.109 298)",
+          "oklch(95% 0.083 298)"
+        ]
+      },
+      "zone-pump": {
+        "role": "tertiary",
+        "displayName": "Zona falla de bomba",
+        "canonical": "rgb(217 89 15 / 0.13)",
+        "tonalRamp": [
+          "oklch(15% 0.059 44)",
+          "oklch(27% 0.097 44)",
+          "oklch(39% 0.136 44)",
+          "oklch(51% 0.174 44)",
+          "oklch(63% 0.177 44)",
+          "oklch(75% 0.155 44)",
+          "oklch(86% 0.120 44)",
+          "oklch(95% 0.091 44)"
+        ]
+      },
+      "zone-afterload": {
+        "role": "tertiary",
+        "displayName": "Zona exceso de poscarga",
+        "canonical": "rgb(217 154 0 / 0.16)",
+        "tonalRamp": [
+          "oklch(15% 0.050 79)",
+          "oklch(27% 0.083 79)",
+          "oklch(39% 0.116 79)",
+          "oklch(51% 0.149 79)",
+          "oklch(63% 0.151 79)",
+          "oklch(75% 0.133 79)",
+          "oklch(86% 0.102 79)",
+          "oklch(95% 0.078 79)"
+        ]
+      },
+      "tex-blue": {
+        "role": "tertiary",
+        "displayName": "Azul de Tex",
+        "canonical": "#3aa0f0",
+        "tonalRamp": [
+          "oklch(15% 0.050 246)",
+          "oklch(27% 0.082 246)",
+          "oklch(39% 0.115 246)",
+          "oklch(51% 0.148 246)",
+          "oklch(63% 0.150 246)",
+          "oklch(75% 0.132 246)",
+          "oklch(86% 0.102 246)",
+          "oklch(95% 0.077 246)"
+        ]
+      },
+      "tex-edge": {
+        "role": "tertiary",
+        "displayName": "Marco de Tex",
+        "canonical": "#1a5a90",
+        "tonalRamp": [
+          "oklch(15% 0.036 249)",
+          "oklch(27% 0.060 249)",
+          "oklch(39% 0.083 249)",
+          "oklch(51% 0.107 249)",
+          "oklch(63% 0.108 249)",
+          "oklch(75% 0.095 249)",
+          "oklch(86% 0.073 249)",
+          "oklch(95% 0.056 249)"
+        ]
+      },
+      "tex-shadow": {
+        "role": "tertiary",
+        "displayName": "Sombra de Tex",
+        "canonical": "#0b3d68",
+        "tonalRamp": [
+          "oklch(15% 0.030 250)",
+          "oklch(27% 0.050 250)",
+          "oklch(39% 0.069 250)",
+          "oklch(51% 0.089 250)",
+          "oklch(63% 0.090 250)",
+          "oklch(75% 0.079 250)",
+          "oklch(86% 0.061 250)",
+          "oklch(95% 0.046 250)"
+        ]
+      },
+      "tex-bubble": {
+        "role": "tertiary",
+        "displayName": "Globo de Tex",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(86% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "tex-ink": {
+        "role": "tertiary",
+        "displayName": "Tinta de Tex",
+        "canonical": "#0b1420",
+        "tonalRamp": [
+          "oklch(15% 0.009 256)",
+          "oklch(27% 0.015 256)",
+          "oklch(39% 0.022 256)",
+          "oklch(51% 0.028 256)",
+          "oklch(63% 0.028 256)",
+          "oklch(75% 0.025 256)",
+          "oklch(86% 0.019 256)",
+          "oklch(95% 0.014 256)"
+        ]
+      },
+      "tex-celebrate": {
+        "role": "tertiary",
+        "displayName": "Globo, festejo",
+        "canonical": "#fff7c7",
+        "tonalRamp": [
+          "oklch(15% 0.021 100)",
+          "oklch(27% 0.034 100)",
+          "oklch(39% 0.048 100)",
+          "oklch(51% 0.061 100)",
+          "oklch(63% 0.062 100)",
+          "oklch(75% 0.055 100)",
+          "oklch(86% 0.042 100)",
+          "oklch(95% 0.032 100)"
+        ]
+      },
+      "tex-warn": {
+        "role": "tertiary",
+        "displayName": "Globo, aviso",
+        "canonical": "#ffe4b5",
+        "tonalRamp": [
+          "oklch(15% 0.022 81)",
+          "oklch(27% 0.037 81)",
+          "oklch(39% 0.052 81)",
+          "oklch(51% 0.067 81)",
+          "oklch(63% 0.068 81)",
+          "oklch(75% 0.059 81)",
+          "oklch(86% 0.046 81)",
+          "oklch(95% 0.035 81)"
+        ]
+      },
+      "tex-info": {
+        "role": "tertiary",
+        "displayName": "Globo, información",
+        "canonical": "#d8ecff",
+        "tonalRamp": [
+          "oklch(15% 0.011 247)",
+          "oklch(27% 0.018 247)",
+          "oklch(39% 0.026 247)",
+          "oklch(51% 0.033 247)",
+          "oklch(63% 0.033 247)",
+          "oklch(75% 0.029 247)",
+          "oklch(86% 0.023 247)",
+          "oklch(95% 0.017 247)"
+        ]
+      },
+      "night-shell": {
+        "role": "primary",
+        "displayName": "Verde de formulario (noche)",
+        "canonical": "#071f19",
+        "tonalRamp": [
+          "oklch(15% 0.011 174)",
+          "oklch(27% 0.018 174)",
+          "oklch(39% 0.025 174)",
+          "oklch(51% 0.032 174)",
+          "oklch(63% 0.033 174)",
+          "oklch(75% 0.029 174)",
+          "oklch(86% 0.022 174)",
+          "oklch(95% 0.017 174)"
+        ]
+      },
+      "night-shell-hi": {
+        "role": "primary",
+        "displayName": "Verde de formulario, hover (noche)",
+        "canonical": "#0e2e25",
+        "tonalRamp": [
+          "oklch(15% 0.014 172)",
+          "oklch(27% 0.023 172)",
+          "oklch(39% 0.032 172)",
+          "oklch(51% 0.041 172)",
+          "oklch(63% 0.041 172)",
+          "oklch(75% 0.036 172)",
+          "oklch(86% 0.028 172)",
+          "oklch(95% 0.021 172)"
+        ]
+      },
+      "night-shell-lo": {
+        "role": "primary",
+        "displayName": "Verde de formulario, activo (noche)",
+        "canonical": "#04140f",
+        "tonalRamp": [
+          "oklch(15% 0.009 172)",
+          "oklch(27% 0.014 172)",
+          "oklch(39% 0.020 172)",
+          "oklch(51% 0.025 172)",
+          "oklch(63% 0.026 172)",
+          "oklch(75% 0.023 172)",
+          "oklch(86% 0.017 172)",
+          "oklch(95% 0.013 172)"
+        ]
+      },
+      "night-shell-rule": {
+        "role": "primary",
+        "displayName": "Filete del armazón (noche)",
+        "canonical": "#17362c",
+        "tonalRamp": [
+          "oklch(15% 0.014 170)",
+          "oklch(27% 0.023 170)",
+          "oklch(39% 0.032 170)",
+          "oklch(51% 0.041 170)",
+          "oklch(63% 0.042 170)",
+          "oklch(75% 0.036 170)",
+          "oklch(86% 0.028 170)",
+          "oklch(95% 0.021 170)"
+        ]
+      },
+      "night-on-shell": {
+        "role": "primary",
+        "displayName": "Texto sobre el armazón (noche)",
+        "canonical": "#e3efe9",
+        "tonalRamp": [
+          "oklch(15% 0.005 165)",
+          "oklch(27% 0.008 165)",
+          "oklch(39% 0.012 165)",
+          "oklch(51% 0.015 165)",
+          "oklch(63% 0.015 165)",
+          "oklch(75% 0.013 165)",
+          "oklch(86% 0.010 165)",
+          "oklch(95% 0.008 165)"
+        ]
+      },
+      "night-on-shell-dim": {
+        "role": "primary",
+        "displayName": "Texto tenue sobre el armazón (noche)",
+        "canonical": "#8fb0a3",
+        "tonalRamp": [
+          "oklch(15% 0.013 169)",
+          "oklch(27% 0.022 169)",
+          "oklch(39% 0.031 169)",
+          "oklch(51% 0.040 169)",
+          "oklch(63% 0.041 169)",
+          "oklch(75% 0.036 169)",
+          "oklch(86% 0.028 169)",
+          "oklch(95% 0.021 169)"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Mesa (noche)",
+        "canonical": "#0a1512",
+        "tonalRamp": [
+          "oklch(15% 0.006 175)",
+          "oklch(27% 0.009 175)",
+          "oklch(39% 0.013 175)",
+          "oklch(51% 0.017 175)",
+          "oklch(63% 0.017 175)",
+          "oklch(75% 0.015 175)",
+          "oklch(86% 0.012 175)",
+          "oklch(95% 0.009 175)"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Hoja (noche)",
+        "canonical": "#101c18",
+        "tonalRamp": [
+          "oklch(15% 0.006 172)",
+          "oklch(27% 0.010 172)",
+          "oklch(39% 0.014 172)",
+          "oklch(51% 0.019 172)",
+          "oklch(63% 0.019 172)",
+          "oklch(75% 0.017 172)",
+          "oklch(86% 0.013 172)",
+          "oklch(95% 0.010 172)"
+        ]
+      },
+      "night-surface-2": {
+        "role": "neutral",
+        "displayName": "Papel, segundo paso (noche)",
+        "canonical": "#16251f",
+        "tonalRamp": [
+          "oklch(15% 0.008 168)",
+          "oklch(27% 0.013 168)",
+          "oklch(39% 0.018 168)",
+          "oklch(51% 0.023 168)",
+          "oklch(63% 0.024 168)",
+          "oklch(75% 0.021 168)",
+          "oklch(86% 0.016 168)",
+          "oklch(95% 0.012 168)"
+        ]
+      },
+      "night-surface-3": {
+        "role": "neutral",
+        "displayName": "Papel, tercer paso (noche)",
+        "canonical": "#1d3029",
+        "tonalRamp": [
+          "oklch(15% 0.009 169)",
+          "oklch(27% 0.015 169)",
+          "oklch(39% 0.022 169)",
+          "oklch(51% 0.028 169)",
+          "oklch(63% 0.028 169)",
+          "oklch(75% 0.025 169)",
+          "oklch(86% 0.019 169)",
+          "oklch(95% 0.014 169)"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Filete impreso (noche)",
+        "canonical": "#22352d",
+        "tonalRamp": [
+          "oklch(15% 0.010 166)",
+          "oklch(27% 0.016 166)",
+          "oklch(39% 0.022 166)",
+          "oklch(51% 0.028 166)",
+          "oklch(63% 0.029 166)",
+          "oklch(75% 0.025 166)",
+          "oklch(86% 0.019 166)",
+          "oklch(95% 0.015 166)"
+        ]
+      },
+      "night-rule-strong": {
+        "role": "neutral",
+        "displayName": "Filete fuerte (noche)",
+        "canonical": "#3a5347",
+        "tonalRamp": [
+          "oklch(15% 0.012 164)",
+          "oklch(27% 0.020 164)",
+          "oklch(39% 0.028 164)",
+          "oklch(51% 0.036 164)",
+          "oklch(63% 0.036 164)",
+          "oklch(75% 0.032 164)",
+          "oklch(86% 0.025 164)",
+          "oklch(95% 0.019 164)"
+        ]
+      },
+      "night-field": {
+        "role": "neutral",
+        "displayName": "Borde de entrada (noche)",
+        "canonical": "#5b786b",
+        "tonalRamp": [
+          "oklch(15% 0.013 166)",
+          "oklch(27% 0.022 166)",
+          "oklch(39% 0.030 166)",
+          "oklch(51% 0.039 166)",
+          "oklch(63% 0.039 166)",
+          "oklch(75% 0.034 166)",
+          "oklch(86% 0.027 166)",
+          "oklch(95% 0.020 166)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Tinta de formulario (noche)",
+        "canonical": "#e6f0eb",
+        "tonalRamp": [
+          "oklch(15% 0.004 165)",
+          "oklch(27% 0.007 165)",
+          "oklch(39% 0.010 165)",
+          "oklch(51% 0.012 165)",
+          "oklch(63% 0.013 165)",
+          "oklch(75% 0.011 165)",
+          "oklch(86% 0.008 165)",
+          "oklch(95% 0.006 165)"
+        ]
+      },
+      "night-ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta secundaria (noche)",
+        "canonical": "#b3c7bd",
+        "tonalRamp": [
+          "oklch(15% 0.009 164)",
+          "oklch(27% 0.014 164)",
+          "oklch(39% 0.020 164)",
+          "oklch(51% 0.025 164)",
+          "oklch(63% 0.026 164)",
+          "oklch(75% 0.023 164)",
+          "oklch(86% 0.017 164)",
+          "oklch(95% 0.013 164)"
+        ]
+      },
+      "night-ink-3": {
+        "role": "neutral",
+        "displayName": "Tinta de etiqueta (noche)",
+        "canonical": "#8aa397",
+        "tonalRamp": [
+          "oklch(15% 0.011 165)",
+          "oklch(27% 0.018 165)",
+          "oklch(39% 0.025 165)",
+          "oklch(51% 0.032 165)",
+          "oklch(63% 0.033 165)",
+          "oklch(75% 0.029 165)",
+          "oklch(86% 0.022 165)",
+          "oklch(95% 0.017 165)"
+        ]
+      },
+      "night-action-edge": {
+        "role": "primary",
+        "displayName": "Borde de acción (noche)",
+        "canonical": "#86e05e",
+        "tonalRamp": [
+          "oklch(15% 0.062 137)",
+          "oklch(27% 0.103 137)",
+          "oklch(39% 0.144 137)",
+          "oklch(51% 0.185 137)",
+          "oklch(63% 0.187 137)",
+          "oklch(75% 0.164 137)",
+          "oklch(86% 0.127 137)",
+          "oklch(95% 0.096 137)"
+        ]
+      },
+      "night-art": {
+        "role": "secondary",
+        "displayName": "Rojo arterial (noche)",
+        "canonical": "#ef6b62",
+        "tonalRamp": [
+          "oklch(15% 0.055 26)",
+          "oklch(27% 0.091 26)",
+          "oklch(39% 0.127 26)",
+          "oklch(51% 0.163 26)",
+          "oklch(63% 0.165 26)",
+          "oklch(75% 0.145 26)",
+          "oklch(86% 0.112 26)",
+          "oklch(95% 0.085 26)"
+        ]
+      },
+      "night-art-wash": {
+        "role": "secondary",
+        "displayName": "Lavado arterial (noche)",
+        "canonical": "rgb(239 107 98 / 0.14)",
+        "tonalRamp": [
+          "oklch(15% 0.055 26)",
+          "oklch(27% 0.091 26)",
+          "oklch(39% 0.127 26)",
+          "oklch(51% 0.163 26)",
+          "oklch(63% 0.165 26)",
+          "oklch(75% 0.145 26)",
+          "oklch(86% 0.112 26)",
+          "oklch(95% 0.085 26)"
+        ]
+      },
+      "night-ven": {
+        "role": "secondary",
+        "displayName": "Azul de birome (noche)",
+        "canonical": "#6b98f2",
+        "tonalRamp": [
+          "oklch(15% 0.047 263)",
+          "oklch(27% 0.078 263)",
+          "oklch(39% 0.109 263)",
+          "oklch(51% 0.140 263)",
+          "oklch(63% 0.142 263)",
+          "oklch(75% 0.125 263)",
+          "oklch(86% 0.096 263)",
+          "oklch(95% 0.073 263)"
+        ]
+      },
+      "night-ven-wash": {
+        "role": "secondary",
+        "displayName": "Lavado azul (noche)",
+        "canonical": "rgb(107 152 242 / 0.14)",
+        "tonalRamp": [
+          "oklch(15% 0.047 263)",
+          "oklch(27% 0.078 263)",
+          "oklch(39% 0.109 263)",
+          "oklch(51% 0.140 263)",
+          "oklch(63% 0.142 263)",
+          "oklch(75% 0.125 263)",
+          "oklch(86% 0.096 263)",
+          "oklch(95% 0.073 263)"
+        ]
+      },
+      "night-ok": {
+        "role": "tertiary",
+        "displayName": "Estado bien, texto (noche)",
+        "canonical": "#6ad9a3",
+        "tonalRamp": [
+          "oklch(15% 0.043 160)",
+          "oklch(27% 0.071 160)",
+          "oklch(39% 0.099 160)",
+          "oklch(51% 0.127 160)",
+          "oklch(63% 0.129 160)",
+          "oklch(75% 0.113 160)",
+          "oklch(86% 0.088 160)",
+          "oklch(95% 0.066 160)"
+        ]
+      },
+      "night-ok-bg": {
+        "role": "tertiary",
+        "displayName": "Estado bien, fondo (noche)",
+        "canonical": "#12372a",
+        "tonalRamp": [
+          "oklch(15% 0.016 167)",
+          "oklch(27% 0.027 167)",
+          "oklch(39% 0.037 167)",
+          "oklch(51% 0.048 167)",
+          "oklch(63% 0.049 167)",
+          "oklch(75% 0.043 167)",
+          "oklch(86% 0.033 167)",
+          "oklch(95% 0.025 167)"
+        ]
+      },
+      "night-ok-mark": {
+        "role": "tertiary",
+        "displayName": "Estado bien, marca (noche)",
+        "canonical": "#3fbf85",
+        "tonalRamp": [
+          "oklch(15% 0.047 160)",
+          "oklch(27% 0.077 160)",
+          "oklch(39% 0.108 160)",
+          "oklch(51% 0.139 160)",
+          "oklch(63% 0.141 160)",
+          "oklch(75% 0.124 160)",
+          "oklch(86% 0.095 160)",
+          "oklch(95% 0.072 160)"
+        ]
+      },
+      "night-warn": {
+        "role": "tertiary",
+        "displayName": "Ámbar de resaltador, texto (noche)",
+        "canonical": "#f2c458",
+        "tonalRamp": [
+          "oklch(15% 0.045 86)",
+          "oklch(27% 0.074 86)",
+          "oklch(39% 0.104 86)",
+          "oklch(51% 0.133 86)",
+          "oklch(63% 0.135 86)",
+          "oklch(75% 0.119 86)",
+          "oklch(86% 0.091 86)",
+          "oklch(95% 0.069 86)"
+        ]
+      },
+      "night-warn-bg": {
+        "role": "tertiary",
+        "displayName": "Ámbar de resaltador, fondo (noche)",
+        "canonical": "#3a2f0d",
+        "tonalRamp": [
+          "oklch(15% 0.017 91)",
+          "oklch(27% 0.029 91)",
+          "oklch(39% 0.040 91)",
+          "oklch(51% 0.051 91)",
+          "oklch(63% 0.052 91)",
+          "oklch(75% 0.046 91)",
+          "oklch(86% 0.035 91)",
+          "oklch(95% 0.027 91)"
+        ]
+      },
+      "night-warn-mark": {
+        "role": "tertiary",
+        "displayName": "Ámbar de resaltador, marca (noche)",
+        "canonical": "#e0a91f",
+        "tonalRamp": [
+          "oklch(15% 0.050 84)",
+          "oklch(27% 0.083 84)",
+          "oklch(39% 0.116 84)",
+          "oklch(51% 0.148 84)",
+          "oklch(63% 0.151 84)",
+          "oklch(75% 0.132 84)",
+          "oklch(86% 0.102 84)",
+          "oklch(95% 0.077 84)"
+        ]
+      },
+      "night-bad": {
+        "role": "tertiary",
+        "displayName": "Naranja quemado, texto (noche)",
+        "canonical": "#ffa477",
+        "tonalRamp": [
+          "oklch(15% 0.041 47)",
+          "oklch(27% 0.068 47)",
+          "oklch(39% 0.095 47)",
+          "oklch(51% 0.122 47)",
+          "oklch(63% 0.124 47)",
+          "oklch(75% 0.108 47)",
+          "oklch(86% 0.084 47)",
+          "oklch(95% 0.064 47)"
+        ]
+      },
+      "night-bad-bg": {
+        "role": "tertiary",
+        "displayName": "Naranja quemado, fondo (noche)",
+        "canonical": "#40200f",
+        "tonalRamp": [
+          "oklch(15% 0.019 47)",
+          "oklch(27% 0.031 47)",
+          "oklch(39% 0.043 47)",
+          "oklch(51% 0.056 47)",
+          "oklch(63% 0.057 47)",
+          "oklch(75% 0.050 47)",
+          "oklch(86% 0.038 47)",
+          "oklch(95% 0.029 47)"
+        ]
+      },
+      "night-bad-mark": {
+        "role": "tertiary",
+        "displayName": "Naranja quemado, marca (noche)",
+        "canonical": "#f0773a",
+        "tonalRamp": [
+          "oklch(15% 0.055 45)",
+          "oklch(27% 0.091 45)",
+          "oklch(39% 0.128 45)",
+          "oklch(51% 0.164 45)",
+          "oklch(63% 0.166 45)",
+          "oklch(75% 0.146 45)",
+          "oklch(86% 0.113 45)",
+          "oklch(95% 0.085 45)"
+        ]
+      },
+      "night-zone-coupled": {
+        "role": "tertiary",
+        "displayName": "Zona acoplado (noche)",
+        "canonical": "rgb(63 191 133 / 0.16)",
+        "tonalRamp": [
+          "oklch(15% 0.047 160)",
+          "oklch(27% 0.077 160)",
+          "oklch(39% 0.108 160)",
+          "oklch(51% 0.139 160)",
+          "oklch(63% 0.141 160)",
+          "oklch(75% 0.124 160)",
+          "oklch(86% 0.095 160)",
+          "oklch(95% 0.072 160)"
+        ]
+      },
+      "night-zone-vasoplegia": {
+        "role": "tertiary",
+        "displayName": "Zona vasoplejía (noche)",
+        "canonical": "rgb(107 152 242 / 0.14)",
+        "tonalRamp": [
+          "oklch(15% 0.047 263)",
+          "oklch(27% 0.078 263)",
+          "oklch(39% 0.109 263)",
+          "oklch(51% 0.140 263)",
+          "oklch(63% 0.142 263)",
+          "oklch(75% 0.125 263)",
+          "oklch(86% 0.096 263)",
+          "oklch(95% 0.073 263)"
+        ]
+      },
+      "night-zone-mixed": {
+        "role": "tertiary",
+        "displayName": "Zona mixta (noche)",
+        "canonical": "rgb(167 139 250 / 0.15)",
+        "tonalRamp": [
+          "oklch(15% 0.053 294)",
+          "oklch(27% 0.088 294)",
+          "oklch(39% 0.122 294)",
+          "oklch(51% 0.157 294)",
+          "oklch(63% 0.159 294)",
+          "oklch(75% 0.140 294)",
+          "oklch(86% 0.108 294)",
+          "oklch(95% 0.082 294)"
+        ]
+      },
+      "night-zone-pump": {
+        "role": "tertiary",
+        "displayName": "Zona falla de bomba (noche)",
+        "canonical": "rgb(240 119 58 / 0.16)",
+        "tonalRamp": [
+          "oklch(15% 0.055 45)",
+          "oklch(27% 0.091 45)",
+          "oklch(39% 0.128 45)",
+          "oklch(51% 0.164 45)",
+          "oklch(63% 0.166 45)",
+          "oklch(75% 0.146 45)",
+          "oklch(86% 0.113 45)",
+          "oklch(95% 0.085 45)"
+        ]
+      },
+      "night-zone-afterload": {
+        "role": "tertiary",
+        "displayName": "Zona exceso de poscarga (noche)",
+        "canonical": "rgb(224 169 31 / 0.16)",
+        "tonalRamp": [
+          "oklch(15% 0.050 84)",
+          "oklch(27% 0.083 84)",
+          "oklch(39% 0.116 84)",
+          "oklch(51% 0.148 84)",
+          "oklch(63% 0.151 84)",
+          "oklch(75% 0.132 84)",
+          "oklch(86% 0.102 84)",
+          "oklch(95% 0.077 84)"
+        ]
+      },
+      "night-tex-bubble": {
+        "role": "tertiary",
+        "displayName": "Globo de Tex (noche)",
+        "canonical": "#0e2940",
+        "tonalRamp": [
+          "oklch(15% 0.018 247)",
+          "oklch(27% 0.030 247)",
+          "oklch(39% 0.041 247)",
+          "oklch(51% 0.053 247)",
+          "oklch(63% 0.054 247)",
+          "oklch(75% 0.047 247)",
+          "oklch(86% 0.037 247)",
+          "oklch(95% 0.028 247)"
+        ]
+      },
+      "night-tex-ink": {
+        "role": "tertiary",
+        "displayName": "Tinta de Tex (noche)",
+        "canonical": "#e8f1fa",
+        "tonalRamp": [
+          "oklch(15% 0.005 248)",
+          "oklch(27% 0.009 248)",
+          "oklch(39% 0.012 248)",
+          "oklch(51% 0.015 248)",
+          "oklch(63% 0.015 248)",
+          "oklch(75% 0.014 248)",
+          "oklch(86% 0.010 248)",
+          "oklch(95% 0.008 248)"
+        ]
+      },
+      "night-tex-celebrate": {
+        "role": "tertiary",
+        "displayName": "Globo, festejo (noche)",
+        "canonical": "#3a3310",
+        "tonalRamp": [
+          "oklch(15% 0.017 98)",
+          "oklch(27% 0.029 98)",
+          "oklch(39% 0.040 98)",
+          "oklch(51% 0.052 98)",
+          "oklch(63% 0.053 98)",
+          "oklch(75% 0.046 98)",
+          "oklch(86% 0.036 98)",
+          "oklch(95% 0.027 98)"
+        ]
+      },
+      "night-tex-warn": {
+        "role": "tertiary",
+        "displayName": "Globo, aviso (noche)",
+        "canonical": "#45300e",
+        "tonalRamp": [
+          "oklch(15% 0.019 76)",
+          "oklch(27% 0.031 76)",
+          "oklch(39% 0.044 76)",
+          "oklch(51% 0.056 76)",
+          "oklch(63% 0.057 76)",
+          "oklch(75% 0.050 76)",
+          "oklch(86% 0.039 76)",
+          "oklch(95% 0.029 76)"
+        ]
+      },
+      "night-tex-info": {
+        "role": "tertiary",
+        "displayName": "Globo, información (noche)",
+        "canonical": "#10345a",
+        "tonalRamp": [
+          "oklch(15% 0.026 253)",
+          "oklch(27% 0.044 253)",
+          "oklch(39% 0.061 253)",
+          "oklch(51% 0.078 253)",
+          "oklch(63% 0.079 253)",
+          "oklch(75% 0.069 253)",
+          "oklch(86% 0.054 253)",
+          "oklch(95% 0.041 253)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de la página de lectura larga en pantallas anchas."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de pantalla en escritorio y nombre del fenotipo."
+      },
+      "headline-sm": {
+        "displayName": "Headline menor",
+        "purpose": "Título de pantalla y de lectura en el teléfono; estados vacíos."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Encabezados de sección y título de hoja emergente."
+      },
+      "title-sm": {
+        "displayName": "Title menor",
+        "purpose": "Título en el encabezado del teléfono y subtítulos de lectura."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto base de la aplicación."
+      },
+      "body-sm": {
+        "displayName": "Body menor",
+        "purpose": "Texto secundario, botones chicos y opciones."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Notas, fuentes, leyendas y pestañas."
+      },
+      "label": {
+        "displayName": "Etiqueta de formulario",
+        "purpose": "Utilidad label-form: mayúsculas angostas para campos, columnas y grupos de controles."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "El valor dentro de una celda de entrada, con cifras tabulares."
+      },
+      "button": {
+        "displayName": "Botón",
+        "purpose": "Texto de botones."
+      },
+      "tag": {
+        "displayName": "Etiqueta de estado",
+        "purpose": "Texto de .tag, al 88 % de ancho."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-key",
+        "value": "0 1px 0 rgb(16 36 29 / 0.14)",
+        "purpose": "Canto inferior de teclas, botón de acción y perilla; desaparece al apretar. Día."
+      },
+      {
+        "name": "shadow-key-night",
+        "value": "0 1px 0 rgb(0 0 0 / 0.5)",
+        "purpose": "El mismo canto en el tema noche."
+      },
+      {
+        "name": "shadow-pop",
+        "value": "0 1px 2px rgb(16 36 29 / 0.08), 0 10px 28px -8px rgb(16 36 29 / 0.22)",
+        "purpose": "Solo para lo que tapa la página: panel lateral, diálogo, aviso y etiqueta flotante. Día."
+      },
+      {
+        "name": "shadow-pop-night",
+        "value": "0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.6)",
+        "purpose": "La misma sombra emergente en el tema noche."
+      },
+      {
+        "name": "cell-active",
+        "value": "inset 0 0 0 2px var(--ink), inset 0 -5px 0 0 var(--action)",
+        "purpose": "Anillo de la celda que recibe el dato."
+      },
+      {
+        "name": "cell-error",
+        "value": "inset 0 0 0 2px var(--bad-mark)",
+        "purpose": "Anillo de una celda con error."
+      },
+      {
+        "name": "chip-pressed",
+        "value": "inset 0 0 0 1px var(--ink)",
+        "purpose": "Refuerzo del borde de una opción marcada."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px var(--action)",
+        "purpose": "Anillo de foco de un campo de texto."
+      },
+      {
+        "name": "tex-frame",
+        "value": "0 -3px 0 0 var(--tex-edge), 0 3px 0 0 var(--tex-edge), -3px 0 0 0 var(--tex-edge), 3px 0 0 0 var(--tex-edge), 0 6px 0 0 var(--tex-shadow)",
+        "purpose": "Marco escalonado del globo de Tex. Exclusivo de la mascota."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva de toda transición de estado."
+      },
+      {
+        "name": "control",
+        "value": "140ms",
+        "purpose": "Color, borde y sombra de botones, campos y opciones."
+      },
+      {
+        "name": "press",
+        "value": "90ms",
+        "purpose": "Desplazamiento de 1 px y escala 0.985 al apretar un botón."
+      },
+      {
+        "name": "key",
+        "value": "75ms",
+        "purpose": "Respuesta de las teclas del teclado numérico."
+      },
+      {
+        "name": "nav",
+        "value": "150ms",
+        "purpose": "Color e indicador de navegación, celdas, segmentado e interruptor."
+      },
+      {
+        "name": "scale-marker",
+        "value": "300ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "El marcador de la escala de acople se desliza a su valor."
+      },
+      {
+        "name": "stem-draw",
+        "value": "520ms cubic-bezier(0.16, 1, 0.3, 1) both",
+        "purpose": "El tallo de la medición recién guardada se dibuja una vez."
+      },
+      {
+        "name": "caret-blink",
+        "value": "1.1s steps(1) infinite",
+        "purpose": "Cursor de la celda activa en táctil."
+      },
+      {
+        "name": "refuse-shake",
+        "value": "220ms ease-out",
+        "purpose": "Sacudida única de la celda cuya tecla fue rechazada."
+      },
+      {
+        "name": "tex-hop",
+        "value": "1.6s steps(2, jump-none) infinite",
+        "purpose": "Tex en reposo, en dos cuadros escalonados."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "1ms",
+        "purpose": "Con prefers-reduced-motion toda animación y transición dura 1 ms y corre una vez."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "30rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "xl",
+        "value": "80rem"
+      },
+      {
+        "name": "2xl",
+        "value": "96rem"
+      },
+      {
+        "name": "short",
+        "value": "max-height: 720px"
+      },
+      {
+        "name": "tiny",
+        "value": "max-height: 610px"
+      },
+      {
+        "name": "touch",
+        "value": "pointer: coarse"
+      },
+      {
+        "name": "mouse",
+        "value": "hover: hover and pointer: fine"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón de acción",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "La acción primaria de la vista: guardar, siguiente, nueva medición. Uno por vista.",
+      "html": "<button class=\"ds-btn-action\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Guardar</button>",
+      "css": ".ds-btn-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.125rem; border-radius: 6px; border: 1.5px solid transparent; font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 620; font-size: 0.9375rem; line-height: 1.25rem; letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1); background: var(--action); color: var(--on-action); border-color: var(--action-edge); box-shadow: var(--shadow-key); } .ds-btn-action svg { width: 1.125rem; height: 1.125rem; flex: none; } @media (hover: hover) { .ds-btn-action:hover { background: var(--action-hi); } } .ds-btn-action:active { background: var(--action-lo); box-shadow: none; transform: translateY(1px) scale(0.985); } .ds-btn-action:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón de línea",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "La acción secundaria por defecto: papel con borde de entrada.",
+      "html": "<button class=\"ds-btn-line\">Copiar</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.125rem; border-radius: 6px; border: 1.5px solid transparent; font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 620; font-size: 0.9375rem; line-height: 1.25rem; letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1); background: var(--surface); color: var(--ink); border-color: var(--field); } @media (hover: hover) { .ds-btn-line:hover { background: var(--surface-2); border-color: var(--ink-2); } } .ds-btn-line:active { background: var(--surface-3); transform: translateY(1px) scale(0.985); } .ds-btn-line:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón de peligro",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Acciones que anulan o borran: papel, texto y borde en naranja quemado.",
+      "html": "<button class=\"ds-btn-danger\">Anular</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.125rem; border-radius: 6px; border: 1.5px solid transparent; font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 620; font-size: 0.9375rem; line-height: 1.25rem; letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1); background: var(--surface); color: var(--bad); border-color: var(--bad-mark); } @media (hover: hover) { .ds-btn-danger:hover { background: var(--bad-bg); } } .ds-btn-danger:active { transform: translateY(1px) scale(0.985); } .ds-btn-danger:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Caja de formulario: borde de 1.5 px, foco con borde de tinta y anillo verde de acción.",
+      "html": "<input class=\"ds-field\" type=\"text\" placeholder=\"Cama 4\" />",
+      "css": ".ds-field { width: 100%; min-height: 3rem; padding: 0 0.875rem; background: var(--surface); border: 1.5px solid var(--field); border-radius: 6px; font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.5rem; color: var(--ink); caret-color: var(--action-edge); transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-field::placeholder { color: var(--ink-3); opacity: 1; } @media (hover: hover) { .ds-field:hover { border-color: var(--ink-2); } } .ds-field:focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--action); }"
+    },
+    {
+      "name": "Casilla de opción",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "El interruptor del formulario: celda cuadrada cuya casilla toma un tilde impreso en tinta.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-chip-box\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span>Vasopresor</button><button class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-chip-box\"></span>Inotrópico</button></div>",
+      "css": ".ds-chips { display: flex; gap: 0.375rem; flex-wrap: wrap; } .ds-chip { display: inline-flex; align-items: center; gap: 0.4375rem; min-height: 2.5rem; padding: 0 0.75rem 0 0.625rem; border-radius: 3px; border: 1.5px solid var(--field); background: var(--surface); color: var(--ink-2); font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 560; line-height: 1rem; white-space: nowrap; cursor: pointer; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), color 140ms cubic-bezier(0.16, 1, 0.3, 1); } @media (hover: hover) { .ds-chip:hover { border-color: var(--ink-2); color: var(--ink); } } .ds-chip[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); } .ds-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; } .ds-chip-box { display: grid; place-items: center; flex: none; width: 1rem; height: 1rem; border: 1.5px solid var(--field); border-radius: 2px; background: var(--surface); color: var(--surface); } .ds-chip[aria-pressed='true'] .ds-chip-box { background: var(--ink); border-color: var(--ink); } .ds-chip-box svg { width: 0.75rem; height: 0.75rem; }"
+    },
+    {
+      "name": "Etiquetas de estado",
+      "kind": "chip",
+      "refersTo": "tag-bad",
+      "description": "Estado con ícono y palabra, nunca con color solo. Variantes ok, warn, bad y plain.",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-tag ds-tag-ok\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Acoplado</span><span class=\"ds-tag ds-tag-warn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4M12 16h.01\"/></svg>Límite</span><span class=\"ds-tag ds-tag-bad\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4M12 16h.01\"/></svg>Desacoplado</span><span class=\"ds-tag ds-tag-plain\">Sin dato</span></div>",
+      "css": ".ds-tags { display: flex; gap: 0.375rem; flex-wrap: wrap; } .ds-tag { display: inline-flex; align-items: center; gap: 0.3125rem; height: 1.5rem; padding: 0 0.5rem 0 0.375rem; border-radius: 3px; font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 640; font-stretch: 88%; letter-spacing: 0.01em; line-height: 1; white-space: nowrap; } .ds-tag svg { width: 0.875rem; height: 0.875rem; flex: none; } .ds-tag-ok { background: var(--ok-bg); color: var(--ok); } .ds-tag-warn { background: var(--warn-bg); color: var(--warn); } .ds-tag-bad { background: var(--bad-bg); color: var(--bad); } .ds-tag-plain { background: var(--surface-3); color: var(--ink-2); padding-left: 0.5rem; }"
+    },
+    {
+      "name": "Hoja con filas",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Una hoja de la planilla: papel con filete impreso y filas separadas por filetes, sin sombra.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-row\"><span class=\"ds-row-label\"><i class=\"ds-key ds-key-art\"></i>Ea</span><span class=\"ds-row-value\">2.77</span></div><div class=\"ds-row\"><span class=\"ds-row-label\"><i class=\"ds-key ds-key-ven\"></i>Ees</span><span class=\"ds-row-value\">1.82</span></div><div class=\"ds-row\"><span class=\"ds-row-label\"><i class=\"ds-key\"></i>Ea/Ees</span><span class=\"ds-row-value\">1.52</span></div></div>",
+      "css": ".ds-sheet { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; color: var(--ink); } .ds-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.625rem 0.875rem; } .ds-row + .ds-row { border-top: 1px solid var(--rule); } .ds-row-label { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--ink-2); } .ds-row-value { font-weight: 560; font-size: 0.9375rem; font-variant-numeric: tabular-nums lining-nums; } .ds-key { display: inline-block; width: 0.875rem; height: 0.1875rem; border-radius: 2px; background: var(--ink); } .ds-key-art { background: var(--art); } .ds-key-ven { background: var(--ven); }"
+    },
+    {
+      "name": "Bloque de celdas",
+      "kind": "custom",
+      "refersTo": "field-cell",
+      "description": "Los datos de entrada como un bloque impreso de celdas fijas; la activa lleva anillo de tinta y base verde de acción.",
+      "html": "<div class=\"ds-cells\"><button class=\"ds-cell\"><span class=\"ds-cell-head\"><span class=\"ds-cell-label\">PAS</span><span class=\"ds-cell-unit\">mmHg</span></span><span class=\"ds-cell-value\">100</span><span class=\"ds-cell-note\">Sistólica</span></button><button class=\"ds-cell ds-cell-active\"><span class=\"ds-cell-head\"><span class=\"ds-cell-label\">VS</span><span class=\"ds-cell-unit\">mL</span></span><span class=\"ds-cell-value\">32<i class=\"ds-caret\"></i></span><span class=\"ds-cell-note\">Volumen sistólico</span></button><button class=\"ds-cell\"><span class=\"ds-cell-head\"><span class=\"ds-cell-label\">FEVI</span><span class=\"ds-cell-unit\">%</span></span><span class=\"ds-cell-value ds-cell-empty\">—</span><span class=\"ds-cell-note\">Fracción de eyección</span></button><button class=\"ds-cell\"><span class=\"ds-cell-head\"><span class=\"ds-cell-label\">PET</span><span class=\"ds-cell-unit\">ms</span></span><span class=\"ds-cell-value ds-cell-empty\">—</span><span class=\"ds-cell-note\">Pre-eyección</span></button></div>",
+      "css": ".ds-cells { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; border-radius: 10px; border: 1px solid var(--rule-strong); background: var(--rule-strong); font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; } .ds-cell { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0.625rem 0.875rem 0.5rem; background: var(--surface); border: 0; text-align: left; font: inherit; color: var(--ink); cursor: pointer; transition: background-color 150ms, box-shadow 150ms; } .ds-cell:hover { background: var(--surface-2); } .ds-cell:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 2; } .ds-cell-active, .ds-cell-active:hover { z-index: 1; background: var(--surface); box-shadow: inset 0 0 0 2px var(--ink), inset 0 -5px 0 0 var(--action); } .ds-cell-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; } .ds-cell-label { font-stretch: 78%; font-weight: 620; font-size: 0.6875rem; line-height: 1rem; letter-spacing: 0.055em; text-transform: uppercase; color: var(--ink-3); } .ds-cell-active .ds-cell-label { color: var(--ink); } .ds-cell-unit { font-size: 0.6875rem; line-height: 1rem; color: var(--ink-3); } .ds-cell-value { display: flex; align-items: center; height: 2.25rem; margin-top: 0.125rem; font-size: 1.875rem; line-height: 1; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; } .ds-cell-empty { color: var(--rule-strong); } .ds-cell-note { margin-top: 0.25rem; height: 1rem; font-size: 0.6875rem; line-height: 1rem; color: var(--ink-3); } .ds-caret { display: inline-block; width: 2.5px; height: 1.625rem; margin-left: 0.125rem; border-radius: 9999px; background: var(--action-edge); animation: ds-caret-blink 1.1s steps(1) infinite; } @keyframes ds-caret-blink { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0; } }"
+    },
+    {
+      "name": "Tecla numérica",
+      "kind": "button",
+      "refersTo": "keypad-key",
+      "description": "Tecla del teclado propio: papel con canto inferior que se hunde 1 px al apretar.",
+      "html": "<div class=\"ds-keys\"><button class=\"ds-keypad-key\">1</button><button class=\"ds-keypad-key\">2</button><button class=\"ds-keypad-key\">3</button></div>",
+      "css": ".ds-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.375rem; } .ds-keypad-key { display: flex; align-items: center; justify-content: center; height: 3.375rem; border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink); font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size: 1.5rem; font-weight: 560; font-variant-numeric: tabular-nums lining-nums; box-shadow: var(--shadow-key); cursor: pointer; user-select: none; transition: background-color 75ms, transform 75ms; } .ds-keypad-key:active { transform: translateY(1px); background: var(--surface-3); box-shadow: none; } .ds-keypad-key:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navegación del riel",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Ítems sobre el armazón verde; el activo lleva fondo más profundo y una barra de 3 px en verde de acción.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-nav-item ds-nav-item-active\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/></svg>Medir</a><a class=\"ds-nav-item\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20\"/></svg>Pacientes</a></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem; width: 232px; background: var(--shell); font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; } .ds-nav-item { position: relative; display: flex; align-items: center; gap: 0.75rem; height: 2.75rem; padding: 0 0.75rem; border-radius: 6px; font-size: 0.9375rem; font-weight: 560; color: var(--on-shell-dim); text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-nav-item svg { width: 1.125rem; height: 1.125rem; flex: none; } .ds-nav-item:hover { background: var(--shell-hi); color: var(--on-shell); } .ds-nav-item:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; } .ds-nav-item-active, .ds-nav-item-active:hover { background: var(--shell-lo); color: var(--on-shell); } .ds-nav-item-active::before { content: ''; position: absolute; left: 0; top: 0.625rem; bottom: 0.625rem; width: 3px; border-radius: 9999px; background: var(--action); }"
+    },
+    {
+      "name": "Globo de Tex",
+      "kind": "custom",
+      "refersTo": "tex-bubble",
+      "description": "La anotación de la mascota: marco escalonado de píxeles, propio de Tex y de nada más.",
+      "html": "<div class=\"ds-tex-bubble\"><strong>VS.</strong> Volumen sistólico por Doppler.</div>",
+      "css": ".ds-tex-bubble { position: relative; background: var(--tex-bubble); color: var(--tex-ink); padding: 0.75rem 0.875rem; font-family: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.3125rem; font-weight: 500; box-shadow: 0 -3px 0 0 var(--tex-edge), 0 3px 0 0 var(--tex-edge), -3px 0 0 0 var(--tex-edge), 3px 0 0 0 var(--tex-edge), 0 6px 0 0 var(--tex-shadow); margin: 3px 3px 9px 9px; } .ds-tex-bubble::before { content: ''; position: absolute; left: -6px; top: 18px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); box-shadow: -3px 3px 0 0 var(--tex-edge); } .ds-tex-bubble strong { font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La hoja de evolución, calculada",
+    "overview": "ventriculOS es la planilla impresa de terapia intensiva y el registro de anestesia, pero la hoja contesta. Un armazón verde de formulario a plena fuerza (riel a la izquierda en pantallas anchas; encabezado y barra de pestañas en el teléfono) rodea áreas de trabajo de papel blanco frío. El texto va en tinta verde-negra de formulario. Los datos se escriben con dos biromes: rojo arterial para Ea y presiones, azul para Ees; el cociente y la evolución del paciente van en la tinta del formulario. Hay un único color que se puede apretar, el verde de la gorra de Tex.\n\nLa densidad es la de un formulario: celdas fijas unidas por filetes de 1 px, etiquetas angostas en mayúsculas, cifras tabulares que se resuelven en su lugar sin mover nada. La profundidad es casi nula; la jerarquía la dan el filete, el peso de la tinta y el tamaño de la cifra. Tex, la mascota pixel-art del estudio, anota al margen dentro de su propio globo de marco escalonado y es el único elemento que conserva su estética propia.\n\nEl sistema tiene dos temas con la misma estructura: día (por defecto, luz de sala) y noche (unidad en penumbra). El tema noche no es un monitor: sigue siendo la hoja, con el papel oscurecido y las tintas aclaradas. Rechazos confirmados por el contrato de dirección: la calculadora médica blanca y turquesa que termina en una caja de color, y el disfraz de monitor negro con trazos neón.",
+    "keyCharacteristics": [
+      "Armazón de un solo matiz a plena fuerza (`--shell`), nunca cromo gris.",
+      "Papel en tres pasos tonales (`--ground`, `--surface`, `--surface-2/3`) separados por filetes, no por sombras.",
+      "Verde de acción (`--action`) solo en lo que se aprieta o en lo que está recibiendo lo que tipeás.",
+      "Rojo y azul (`--art`, `--ven`) solo para datos; su color lo lleva la marca, nunca la palabra.",
+      "Estado siempre con ícono y palabra, nunca con color solo.",
+      "Una familia, Archivo Variable, con su eje de ancho para las etiquetas de formulario y cifras tabulares para todo valor.",
+      "Objetivos táctiles de 48 px como base (3rem); teclado numérico propio al alcance del pulgar.",
+      "Movimiento de estado, no de espectáculo: 75–150 ms en controles, un solo trazo dibujado al guardar, Tex en cuadros escalonados."
+    ],
+    "rules": [
+      {
+        "name": "The Press Rule",
+        "body": "El verde de acción aparece solo en lo que se puede apretar o en lo que está tomando tu entrada ahora. Nunca en un título, un dato, un fondo de sección ni un adorno.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Pens Rule",
+        "body": "Rojo es Ea y presiones; azul es Ees. No significan estado, no son acento y no tiñen texto: el color va en la marca (`.key`, trazo, punto) y la palabra queda en tinta. Ea/Ees y la evolución del paciente se escriben en `ink`. No se agrega una tercera tinta de dato: un violeta junto al azul colapsa en protanopía.",
+        "section": "colors"
+      },
+      {
+        "name": "The Icon And Word Rule",
+        "body": "Todo estado lleva ícono y palabra. El color acompaña, nunca informa solo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Terrain Rule",
+        "body": "Los colores de zona son idioma fijo y translúcido debajo; el recorrido del paciente va encima en tinta y nunca edita el terreno.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Cell Rule",
+        "body": "Todo valor lleva cifras tabulares y alineadas (`num`) dentro de una celda de tamaño fijo. Cambia el valor, nunca la celda; el dato ausente se escribe con raya (—) en `rule-strong`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Form Label Rule",
+        "body": "Las mayúsculas angostas (`label-form`) rotulan un campo, una columna o un grupo de controles, y van pegadas a lo que rotulan. No se usan como antetítulo sobre un encabezado ni para texto corrido. Las unidades conservan sus propias mayúsculas: mmHg/mL, nunca MMHG/ML.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "No hay segunda familia ni monoespaciada. La voz cambia con el eje de ancho (78 % etiquetas, 80 % anotaciones de gráfico con `narrow`, 88 % etiquetas de estado) y con el peso.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Rule Rule",
+        "body": "Las superficies se separan con un filete y un paso de papel. Una sombra aparece solo en una tecla que se aprieta o en algo que tapa la página.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar las variables CSS del tema (`var(--ink)`, `bg-surface`, `text-ink-2`) para todo color, así el día y la noche salen de la misma regla.",
+      "Do reservar `action` para lo que se aprieta o lo que recibe la entrada, con texto `on-action` y borde `action-edge`.",
+      "Do escribir todo valor con `num` dentro de una celda de ancho fijo, y el dato ausente con una raya en `rule-strong`.",
+      "Do acompañar cada estado con ícono y palabra (`.tag`, nota de celda con alerta, palabra bajo la escala).",
+      "Do separar con filetes: 1 px en `rule` para lo impreso, 1.5 px en `field` para lo que acepta entrada.",
+      "Do mantener 3rem de alto mínimo en botones y campos, y 2.5rem en opciones; el teclado propio en táctil.",
+      "Do rotular campos, columnas y grupos de controles con `label-form`, pegado a lo que rotula.",
+      "Do dar a cada gráfico su leyenda con marcas `.key`, líneas de referencia nombradas en la columna de escala y un pie en texto.",
+      "Do dejar hover solo detrás de `@media (hover: hover)` y respetar `prefers-reduced-motion`, que reduce toda animación a 1 ms.",
+      "Do dejar que Tex anote al margen, en su globo, sin tapar ni demorar la tarea."
+    ],
+    "donts": [
+      "Don't usar `art` o `ven` para estado, acento o texto: son tintas de dato, y `bad` no es el rojo arterial.",
+      "Don't sumar una tercera tinta de dato; el cociente y la evolución van en `ink`.",
+      "Don't poner sombras bajo hojas o filas, ni degradados, desenfoques o vidrio: la profundidad es papel y filete.",
+      "Don't convertir las opciones en pastillas ni marcar una opción con el verde de acción; la casilla marcada es tinta con tilde.",
+      "Don't redondear más allá de la escala: 3, 6, 10 y 16 px; el círculo solo para lo redondo por naturaleza.",
+      "Don't escribir prosa o títulos en mayúsculas, ni pasar unidades a mayúsculas.",
+      "Don't agregar una segunda familia ni una monoespaciada; los números son Archivo con cifras tabulares.",
+      "Don't animar la disposición ni hacer entrar el contenido con coreografías; cambia el valor, no la celda.",
+      "Don't aplicar el marco escalonado ni el movimiento por cuadros de Tex a elementos del formulario; son suyos.",
+      "Don't volver al cromo gris, a la calculadora blanca y turquesa ni al monitor negro con neón.",
+      "Don't borrar del gráfico una medición anulada: se tacha y queda."
+    ]
+  }
+}

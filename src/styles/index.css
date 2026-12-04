@@ -1,0 +1,896 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant touch (@media (pointer: coarse));
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+@custom-variant short (@media (max-height: 720px));
+@custom-variant tiny (@media (max-height: 610px));
+
+/* ───────────────────────────────────────────────────────────── tokens ── */
+
+:root {
+  color-scheme: light;
+
+  /* Shell: the printed form's solid green. */
+  --shell: #0f4a3c;
+  --shell-hi: #17604e;
+  --shell-lo: #0a372c;
+  --shell-rule: #2a6957;
+  --on-shell: #f2f8f4;
+  --on-shell-dim: #a9c9bd;
+
+  /* Paper. */
+  --ground: #e9f0ec;
+  --surface: #fbfdfb;
+  --surface-2: #f0f5f2;
+  --surface-3: #e3ebe6;
+  --rule: #d2dfd8;
+  --rule-strong: #a9bfb4;
+  --field: #7d968a;
+
+  /* Form ink. */
+  --ink: #10241d;
+  --ink-2: #3d564c;
+  --ink-3: #536c61;
+
+  /* The one colour you can press: the green of Tex's cap. */
+  --action: #86e05e;
+  --action-hi: #9aec77;
+  --action-lo: #6fce46;
+  --on-action: #072a1f;
+  --action-edge: #0f4a3c;
+
+  /* Pen inks: data only. */
+  --art: #cf3a2f;
+  --art-wash: rgb(207 58 47 / 0.1);
+  --ven: #2f5fd0;
+  --ven-wash: rgb(47 95 208 / 0.1);
+
+  /* State, always with an icon and a word. */
+  --ok: #0f6b4a;
+  --ok-bg: #dff3e8;
+  --ok-mark: #1f9d6c;
+  --warn: #7a4f00;
+  --warn-bg: #fdeeb8;
+  --warn-mark: #d99a00;
+  --bad: #9c3a08;
+  --bad-bg: #fde0cc;
+  --bad-mark: #d9590f;
+
+  /* Phenotype terrain: fixed language under the patient's course. */
+  --zone-coupled: rgb(31 157 108 / 0.13);
+  --zone-vasoplegia: rgb(47 95 208 / 0.1);
+  --zone-mixed: rgb(126 87 194 / 0.12);
+  --zone-pump: rgb(217 89 15 / 0.13);
+  --zone-afterload: rgb(217 154 0 / 0.16);
+
+  /* Tex's own palette. Only the fill of his bubble changes at night. */
+  --tex-blue: #3aa0f0;
+  --tex-edge: #1a5a90;
+  --tex-shadow: #0b3d68;
+  --tex-bubble: #ffffff;
+  --tex-ink: #0b1420;
+  --tex-celebrate: #fff7c7;
+  --tex-warn: #ffe4b5;
+  --tex-info: #d8ecff;
+
+  --shadow-pop: 0 1px 2px rgb(16 36 29 / 0.08), 0 10px 28px -8px rgb(16 36 29 / 0.22);
+  --shadow-key: 0 1px 0 rgb(16 36 29 / 0.14);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --rail-w: 232px;
+  --topbar-h: 56px;
+  --tabbar-h: 60px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --shell: #071f19;
+  --shell-hi: #0e2e25;
+  --shell-lo: #04140f;
+  --shell-rule: #17362c;
+  --on-shell: #e3efe9;
+  --on-shell-dim: #8fb0a3;
+
+  --ground: #0a1512;
+  --surface: #101c18;
+  --surface-2: #16251f;
+  --surface-3: #1d3029;
+  --rule: #22352d;
+  --rule-strong: #3a5347;
+  --field: #5b786b;
+
+  --ink: #e6f0eb;
+  --ink-2: #b3c7bd;
+  --ink-3: #8aa397;
+
+  --action-edge: #86e05e;
+
+  --art: #ef6b62;
+  --art-wash: rgb(239 107 98 / 0.14);
+  --ven: #6b98f2;
+  --ven-wash: rgb(107 152 242 / 0.14);
+
+  --ok: #6ad9a3;
+  --ok-bg: #12372a;
+  --ok-mark: #3fbf85;
+  --warn: #f2c458;
+  --warn-bg: #3a2f0d;
+  --warn-mark: #e0a91f;
+  --bad: #ffa477;
+  --bad-bg: #40200f;
+  --bad-mark: #f0773a;
+
+  --zone-coupled: rgb(63 191 133 / 0.16);
+  --zone-vasoplegia: rgb(107 152 242 / 0.14);
+  --zone-mixed: rgb(167 139 250 / 0.15);
+  --zone-pump: rgb(240 119 58 / 0.16);
+  --zone-afterload: rgb(224 169 31 / 0.16);
+
+  /* In the dim unit a white bubble would be the brightest thing on the screen:
+     it turns to Tex's own deep blue and keeps its pixel frame. */
+  --tex-bubble: #0e2940;
+  --tex-ink: #e8f1fa;
+  --tex-celebrate: #3a3310;
+  --tex-warn: #45300e;
+  --tex-info: #10345a;
+
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  --shadow-key: 0 1px 0 rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-shell: var(--shell);
+  --color-shell-hi: var(--shell-hi);
+  --color-shell-lo: var(--shell-lo);
+  --color-shell-rule: var(--shell-rule);
+  --color-on-shell: var(--on-shell);
+  --color-on-shell-dim: var(--on-shell-dim);
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-action: var(--action);
+  --color-action-hi: var(--action-hi);
+  --color-action-lo: var(--action-lo);
+  --color-on-action: var(--on-action);
+  --color-action-edge: var(--action-edge);
+  --color-art: var(--art);
+  --color-art-wash: var(--art-wash);
+  --color-ven: var(--ven);
+  --color-ven-wash: var(--ven-wash);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-mark: var(--ok-mark);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-mark: var(--warn-mark);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-bad-mark: var(--bad-mark);
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.0625rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.1875rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.375rem;
+  --text-md: 1.0625rem;
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.8125rem;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 2.125rem;
+  --text-3xl: 2.375rem;
+  --text-3xl--line-height: 2.5rem;
+
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────── base ── */
+
+@layer base {
+  html {
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--shell);
+  }
+
+  body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    font-synthesis: none;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  #root {
+    min-height: 100dvh;
+    isolation: isolate;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a,
+  label,
+  summary,
+  [role='button'],
+  [role='tab'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.08em;
+  }
+
+  /* The parts the browser draws still belong to the form. */
+  ::selection {
+    background: var(--action);
+    color: var(--on-action);
+  }
+
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+  .on-shell :focus-visible,
+  .on-shell:focus-visible {
+    outline-color: var(--action);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--action-edge);
+    font: inherit;
+    color: inherit;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink-3);
+    opacity: 1;
+  }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+
+  @media (pointer: fine) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule-strong) transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--rule-strong);
+      border: 3px solid transparent;
+      background-clip: content-box;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--field);
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+
+  svg text {
+    font-family: var(--font-sans);
+  }
+}
+
+/* ──────────────────────────────────────────────────────── type voices ── */
+
+@utility label-form {
+  /* The narrow caps of a printed form's field labels and column heads. */
+  font-stretch: 78%;
+  font-weight: 620;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@utility narrow {
+  font-stretch: 80%;
+}
+
+@utility num {
+  /* Columns of values: every digit the same width, so cells never shift. */
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+@utility pt-safe {
+  padding-top: var(--safe-t);
+}
+@utility pb-safe {
+  padding-bottom: var(--safe-b);
+}
+@utility px-safe {
+  padding-left: max(1rem, var(--safe-l));
+  padding-right: max(1rem, var(--safe-r));
+}
+
+@utility scroll-y {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ───────────────────────────────────────────────────────── components ── */
+
+@layer components {
+  /* Buttons ─ one shape everywhere; only the fill says how much it matters. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.125rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid transparent;
+    font-weight: 620;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      background-color 140ms var(--ease-out),
+      border-color 140ms var(--ease-out),
+      transform 90ms var(--ease-out),
+      box-shadow 140ms var(--ease-out);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .btn-action {
+    background: var(--action);
+    color: var(--on-action);
+    border-color: var(--action-edge);
+    box-shadow: var(--shadow-key);
+  }
+  @media (hover: hover) {
+    .btn-action:hover:not(:disabled) {
+      background: var(--action-hi);
+    }
+  }
+  .btn-action:active:not(:disabled) {
+    background: var(--action-lo);
+    box-shadow: none;
+  }
+
+  .btn-ink {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  @media (hover: hover) {
+    .btn-ink:hover:not(:disabled) {
+      background: var(--ink-2);
+    }
+  }
+
+  .btn-line {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--field);
+  }
+  @media (hover: hover) {
+    .btn-line:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--ink-2);
+    }
+  }
+  .btn-line:active:not(:disabled) {
+    background: var(--surface-3);
+  }
+
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink-2);
+  }
+  @media (hover: hover) {
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-3);
+      color: var(--ink);
+    }
+  }
+  .btn-quiet:active:not(:disabled) {
+    background: var(--surface-3);
+  }
+
+  .btn-danger {
+    background: var(--surface);
+    color: var(--bad);
+    border-color: var(--bad-mark);
+  }
+  @media (hover: hover) {
+    .btn-danger:hover:not(:disabled) {
+      background: var(--bad-bg);
+    }
+  }
+
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+  .btn-icon {
+    width: 3rem;
+    padding: 0;
+  }
+  .btn-icon.btn-sm {
+    width: 2.25rem;
+  }
+  .btn-block {
+    width: 100%;
+  }
+
+  /* On the green shell. */
+  .btn-shell {
+    background: transparent;
+    color: var(--on-shell);
+    border-color: var(--shell-rule);
+  }
+  @media (hover: hover) {
+    .btn-shell:hover:not(:disabled) {
+      background: var(--shell-hi);
+    }
+  }
+  .btn-shell:active:not(:disabled) {
+    background: var(--shell-lo);
+  }
+
+  /* Text field ─ a form box. */
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 0.875rem;
+    background: var(--surface);
+    border: 1.5px solid var(--field);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--ink);
+    transition:
+      border-color 140ms var(--ease-out),
+      box-shadow 140ms var(--ease-out);
+  }
+  textarea.field {
+    padding: 0.75rem 0.875rem;
+    min-height: 5.5rem;
+    resize: vertical;
+  }
+  @media (hover: hover) {
+    .field:hover:not(:disabled) {
+      border-color: var(--ink-2);
+    }
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--action);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--bad-mark);
+  }
+  .field:disabled {
+    background: var(--surface-2);
+    color: var(--ink-3);
+  }
+
+  /* Option boxes ─ the form's own toggles: a squared cell, and a box that takes a tick. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    min-height: 2.5rem;
+    padding: 0 0.75rem 0 0.625rem;
+    border-radius: var(--radius-xs);
+    border: 1.5px solid var(--field);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    font-weight: 560;
+    line-height: 1rem;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      background-color 140ms var(--ease-out),
+      border-color 140ms var(--ease-out),
+      color 140ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .chip:hover {
+      border-color: var(--ink-2);
+      color: var(--ink);
+    }
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+    color: var(--ink);
+  }
+  .chip svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+  }
+  .chip-box {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    border: 1.5px solid var(--field);
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--surface);
+    transition:
+      background-color 140ms var(--ease-out),
+      border-color 140ms var(--ease-out);
+  }
+  .chip[aria-pressed='true'] .chip-box {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .chip-box svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  /* State tags: icon + word, never colour alone. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    height: 1.5rem;
+    padding: 0 0.5rem 0 0.375rem;
+    border-radius: var(--radius-xs);
+    font-size: 0.75rem;
+    font-weight: 640;
+    font-stretch: 88%;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .tag svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+  }
+  .tag-ok {
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .tag-warn {
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+  .tag-bad {
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+  .tag-plain {
+    background: var(--surface-3);
+    color: var(--ink-2);
+  }
+
+  /* One left edge for every screen on desktop: the page starts where the rail ends. */
+  .page {
+    margin-inline: auto;
+  }
+  @media (min-width: 64rem) {
+    .page {
+      margin-inline: 0;
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .page {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* A sheet of the chart: paper with a printed rule around it. */
+  .sheet {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+  }
+
+  /* Printed row list. */
+  .rows > * + * {
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Key swatches: the mark beside the word carries the colour, never the text. */
+  .key {
+    display: inline-block;
+    flex: none;
+    width: 0.875rem;
+    height: 0.1875rem;
+    border-radius: 2px;
+    background: var(--ink);
+    vertical-align: middle;
+  }
+  .key-art {
+    background: var(--art);
+  }
+  .key-ven {
+    background: var(--ven);
+  }
+
+  /* Tex's speech bubble: his own stepped pixel frame, the same in every product. */
+  .tex-bubble {
+    position: relative;
+    background: var(--tex-bubble);
+    color: var(--tex-ink);
+    padding: 0.75rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.3125rem;
+    font-weight: 500;
+    box-shadow:
+      0 -3px 0 0 var(--tex-edge),
+      0 3px 0 0 var(--tex-edge),
+      -3px 0 0 0 var(--tex-edge),
+      3px 0 0 0 var(--tex-edge),
+      0 6px 0 0 var(--tex-shadow);
+    margin: 3px 3px 9px;
+  }
+  .tex-bubble::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: inherit;
+    transform: rotate(45deg);
+  }
+  .tex-bubble[data-tail='left']::before {
+    left: -6px;
+    top: 18px;
+    box-shadow: -3px 3px 0 0 var(--tex-edge);
+  }
+  .tex-bubble[data-tail='right']::before {
+    right: -6px;
+    top: 18px;
+    box-shadow: 3px -3px 0 0 var(--tex-edge);
+  }
+  .tex-bubble[data-tail='down']::before {
+    left: 26px;
+    bottom: -6px;
+    box-shadow:
+      3px 3px 0 0 var(--tex-edge),
+      6px 6px 0 0 var(--tex-shadow);
+  }
+  .tex-bubble[data-tail='up']::before {
+    left: 26px;
+    top: -6px;
+    box-shadow: -3px -3px 0 0 var(--tex-edge);
+  }
+  .tex-bubble[data-tone='celebrate'] {
+    background: var(--tex-celebrate);
+  }
+  .tex-bubble[data-tone='warn'] {
+    background: var(--tex-warn);
+  }
+  .tex-bubble[data-tone='info'] {
+    background: var(--tex-info);
+  }
+  .tex-bubble strong {
+    font-weight: 700;
+  }
+
+  .tex-img {
+    image-rendering: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 2px 0 rgb(11 61 104 / 0.18));
+  }
+}
+
+/* ────────────────────────────────────────────────────────────── motion ── */
+
+@keyframes tex-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes stem-draw {
+  from {
+    stroke-dashoffset: var(--len, 100);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Tex moves in two stepped frames, like the sprite he is. */
+.tex-idle {
+  animation: tex-hop 1.6s steps(2, jump-none) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: the result as a page for the paper chart. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .sheet {
+    border-color: #999;
+  }
+}
+
+/* Range slider (the what-if panel): a rule with a round handle, in the form's inks. */
+.sim-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.5rem;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.sim-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rule-strong);
+}
+.sim-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rule-strong);
+}
+.sim-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: calc(-0.875rem + 2px);
+  border-radius: 50%;
+  background: var(--action);
+  border: 1.5px solid var(--action-edge);
+  box-shadow: var(--shadow-key);
+}
+.sim-range::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--action);
+  border: 1.5px solid var(--action-edge);
+  box-shadow: var(--shadow-key);
+}
+.sim-range:focus-visible {
+  outline: none;
+}
+.sim-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.sim-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

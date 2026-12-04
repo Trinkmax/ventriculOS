@@ -1,0 +1,7 @@
+# ventriculOS · configuración de la CLI de Supabase para este repositorio.
+# El proyecto se comparte con otras apps: acá solo va lo de ventriculOS.
+
+[functions.ventriculos-signup]
+# El alta ocurre sin sesión y las claves publishable no son JWT:
+# la función hace su propia validación (ver su encabezado).
+verify_jwt = false

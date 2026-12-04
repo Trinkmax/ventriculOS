@@ -1,0 +1,13 @@
+node_modules
+dist
+dev-dist
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+.vercel
+coverage
+# Impeccable: runtime-only folders ignore themselves; local overrides stay on this machine
+.impeccable/config.local.json
