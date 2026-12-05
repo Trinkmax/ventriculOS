@@ -1,7 +1,13 @@
-# ventriculOS · configuración de la CLI de Supabase para este repositorio.
-# El proyecto se comparte con otras apps: acá solo va lo de ventriculOS.
+# medicOS · configuración de la CLI de Supabase para este repositorio.
+# El proyecto se comparte con otras apps: acá solo va lo de medicOS.
 
 [functions.ventriculos-signup]
 # El alta ocurre sin sesión y las claves publishable no son JWT:
 # la función hace su propia validación (ver su encabezado).
+verify_jwt = false
+
+[functions.ventriculos-tex]
+# Las claves publishable no son JWT: la función valida por su cuenta la clave
+# pública y la sesión de quien pregunta (ver su encabezado). La clave de
+# Anthropic es un secreto de la función: ANTHROPIC_API_KEY.
 verify_jwt = false

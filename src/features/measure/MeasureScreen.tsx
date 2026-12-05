@@ -572,6 +572,7 @@ export function MeasureScreen() {
                   measuredAt={draft.completedAt ?? undefined}
                   onContext={patchContext}
                   onMoreContext={() => setSheet('context')}
+                  scenario={patient?.scenario}
                   plot={touch}
                 />
               </div>
@@ -716,6 +717,7 @@ export function MeasureScreen() {
               measuredAt={draft.completedAt ?? undefined}
               onContext={patchContext}
               onMoreContext={() => setSheet('context')}
+              scenario={patient?.scenario}
             />
           </div>
         )}

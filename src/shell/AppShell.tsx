@@ -4,7 +4,7 @@ import { NavLink, Outlet, useLocation } from 'react-router'
 import { toggleTheme, useSettings, resolveTheme } from '@/data/settings.ts'
 import { cn } from '@/lib/cn.ts'
 import { useWide } from '@/lib/hooks.ts'
-import { TexFace } from '@/tex/Tex.tsx'
+import { Logo, Monogram } from '@/brand/Logo.tsx'
 import { useSyncView } from './SyncBadge.tsx'
 
 const TABS = [
@@ -12,15 +12,6 @@ const TABS = [
   { to: '/pacientes', label: 'Pacientes', icon: BedDouble, end: false },
   { to: '/aprender', label: 'Aprender', icon: BookOpen, end: false },
 ] as const
-
-export function Wordmark({ className }: { className?: string }) {
-  return (
-    <span className={cn('text-[1.0625rem] leading-none tracking-[-0.01em] text-on-shell', className)}>
-      <span className="font-[480]">ventricul</span>
-      <span className="font-[800]">OS</span>
-    </span>
-  )
-}
 
 export function ThemeButton({ className }: { className?: string }) {
   const { theme } = useSettings()
@@ -46,9 +37,8 @@ function Rail() {
       className="on-shell fixed inset-y-0 left-0 z-30 flex w-[var(--rail-w)] flex-col bg-shell text-on-shell"
       aria-label="Navegación"
     >
-      <NavLink to="/" className="flex h-[4.5rem] items-center gap-3 px-5" aria-label="ventriculOS, ir a Medir">
-        <TexFace width={40} />
-        <Wordmark className="text-[1.1875rem]" />
+      <NavLink to="/" className="flex h-[4.5rem] items-center px-6" aria-label="medicOS, ir a Medir">
+        <Logo className="h-[1.625rem]" />
       </NavLink>
 
       <nav className="mt-2 flex flex-col gap-1 px-3">
@@ -223,13 +213,11 @@ export function Screen({
               </svg>
             </NavLink>
           ) : (
-            <NavLink to="/" aria-label="ventriculOS, ir a Medir" className="flex shrink-0 items-center px-1">
-              <TexFace width={36} />
+            <NavLink to="/" aria-label="medicOS, ir a Medir" className="flex h-9 shrink-0 items-center px-1.5">
+              {lead ? <Monogram className="h-4" /> : <Logo className="h-5" />}
             </NavLink>
           )}
-          <div className="min-w-0 flex-1">
-            {lead ?? (back ? <h1 className="truncate text-md font-[650]">{title}</h1> : <Wordmark />)}
-          </div>
+          <div className="min-w-0 flex-1">{lead ?? (back && <h1 className="truncate text-md font-[650]">{title}</h1>)}</div>
           {actions}
           {pathname !== '/cuenta' && (
             <NavLink to="/cuenta" className="btn btn-shell btn-icon btn-sm" aria-label={`Cuenta. ${sync.label}`}>

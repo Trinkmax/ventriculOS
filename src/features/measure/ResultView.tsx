@@ -3,7 +3,7 @@ import { CircleCheck, FlaskConical, OctagonAlert, TriangleAlert } from 'lucide-r
 import { Link } from 'react-router'
 import { CouplingScale } from '@/charts/CouplingScale.tsx'
 import { PvPlot } from '@/charts/PvPlot.tsx'
-import { actionShort, type Assessment, type ClinicalContext } from '@/data/types.ts'
+import { actionShort, type Assessment, type ClinicalContext, type Scenario } from '@/data/types.ts'
 import type { Check } from '@/engine/checks.ts'
 import { cite } from '@/engine/evidence.ts'
 import type { CoreField } from '@/engine/fields.ts'
@@ -19,7 +19,9 @@ import {
 import { compare, HR_COMPARABLE, LEAST_CHANGE } from '@/engine/trend.ts'
 import type { VacResult } from '@/engine/vac.ts'
 import { cn } from '@/lib/cn.ts'
+import { measurementContext, suggestions } from '@/tex/ask.ts'
 import { TexTalking } from '@/tex/Tex.tsx'
+import { AskTex } from '@/tex/TexChat.tsx'
 import { Audit } from './Audit.tsx'
 import { Levers, PrimaryMoves } from './Levers.tsx'
 import { SimulatorSheet } from './Simulator.tsx'
@@ -242,6 +244,7 @@ export function ResultView({
   measuredAt,
   onContext,
   onMoreContext,
+  scenario,
   plot = true,
 }: {
   inputs: Record<CoreField, number>
@@ -253,6 +256,8 @@ export function ResultView({
   measuredAt?: string
   onContext?: (patch: Partial<ClinicalContext>) => void
   onMoreContext?: () => void
+  /** The patient's working diagnosis, when the measurement belongs to one: it travels with a question to Tex. */
+  scenario?: Scenario | null
   /** Off where the plot is shown elsewhere on the screen (beside the entry, on desktop). */
   plot?: boolean
 }) {
@@ -263,7 +268,15 @@ export function ResultView({
       <Numbers ea={result.ea} ees={result.ees} ratio={result.vac} />
       <Levers reading={reading} context={context} onContext={onContext} onMoreContext={onMoreContext} />
 
-      <TexTalking text={reading.plain} />
+      <div className="flex flex-col items-start gap-2">
+        <TexTalking text={reading.plain} className="self-stretch" />
+        <AskTex
+          className="ml-[4.25rem]"
+          about="esta medición"
+          questions={suggestions({ reading, checks })}
+          context={() => measurementContext({ inputs, context, result, reading, checks, previous, measuredAt, scenario })}
+        />
+      </div>
 
       {previous && (
         <Compare

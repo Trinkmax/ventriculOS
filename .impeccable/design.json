@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-04T00:00:00Z",
-  "title": "Design System: ventriculOS",
+  "title": "Design System: medicOS",
   "extensions": {
     "colorMeta": {
       "shell": {
@@ -1595,7 +1595,7 @@
   ],
   "narrative": {
     "northStar": "La hoja de evolución, calculada",
-    "overview": "ventriculOS es la planilla impresa de terapia intensiva y el registro de anestesia, pero la hoja contesta. Un armazón verde de formulario a plena fuerza (riel a la izquierda en pantallas anchas; encabezado y barra de pestañas en el teléfono) rodea áreas de trabajo de papel blanco frío. El texto va en tinta verde-negra de formulario. Los datos se escriben con dos biromes: rojo arterial para Ea y presiones, azul para Ees; el cociente y la evolución del paciente van en la tinta del formulario. Hay un único color que se puede apretar, el verde de la gorra de Tex.\n\nLa densidad es la de un formulario: celdas fijas unidas por filetes de 1 px, etiquetas angostas en mayúsculas, cifras tabulares que se resuelven en su lugar sin mover nada. La profundidad es casi nula; la jerarquía la dan el filete, el peso de la tinta y el tamaño de la cifra. Tex, la mascota pixel-art del estudio, anota al margen dentro de su propio globo de marco escalonado y es el único elemento que conserva su estética propia.\n\nEl sistema tiene dos temas con la misma estructura: día (por defecto, luz de sala) y noche (unidad en penumbra). El tema noche no es un monitor: sigue siendo la hoja, con el papel oscurecido y las tintas aclaradas. Rechazos confirmados por el contrato de dirección: la calculadora médica blanca y turquesa que termina en una caja de color, y el disfraz de monitor negro con trazos neón.",
+    "overview": "medicOS es la planilla impresa de terapia intensiva y el registro de anestesia, pero la hoja contesta. Un armazón verde de formulario a plena fuerza (riel a la izquierda en pantallas anchas; encabezado y barra de pestañas en el teléfono) rodea áreas de trabajo de papel blanco frío. El texto va en tinta verde-negra de formulario. Los datos se escriben con dos biromes: rojo arterial para Ea y presiones, azul para Ees; el cociente y la evolución del paciente van en la tinta del formulario. Hay un único color que se puede apretar, el verde de la gorra de Tex.\n\nLa densidad es la de un formulario: celdas fijas unidas por filetes de 1 px, etiquetas angostas en mayúsculas, cifras tabulares que se resuelven en su lugar sin mover nada. La profundidad es casi nula; la jerarquía la dan el filete, el peso de la tinta y el tamaño de la cifra. Tex, la mascota pixel-art del estudio, anota al margen dentro de su propio globo de marco escalonado y es el único elemento que conserva su estética propia.\n\nEl sistema tiene dos temas con la misma estructura: día (por defecto, luz de sala) y noche (unidad en penumbra). El tema noche no es un monitor: sigue siendo la hoja, con el papel oscurecido y las tintas aclaradas. Rechazos confirmados por el contrato de dirección: la calculadora médica blanca y turquesa que termina en una caja de color, y el disfraz de monitor negro con trazos neón.",
     "keyCharacteristics": [
       "Armazón de un solo matiz a plena fuerza (`--shell`), nunca cromo gris.",
       "Papel en tres pasos tonales (`--ground`, `--surface`, `--surface-2/3`) separados por filetes, no por sombras.",

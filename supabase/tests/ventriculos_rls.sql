@@ -1,8 +1,8 @@
--- ventriculOS · pruebas de la base
+-- medicOS · pruebas de la base (esquema ventriculos)
 --
 -- Comprueban, con los roles reales, lo que el esquema promete: cada cuenta ve
--- solo lo suyo, gana la última edición, no hay bajas físicas y el limitador
--- de altas corta donde dice. Se corren dentro de una transacción que se
+-- solo lo suyo, gana la última edición, no hay bajas físicas, y el limitador
+-- de altas y el tope de preguntas a Tex cortan donde dicen. Se corren dentro de una transacción que se
 -- revierte, así no dejan nada:
 --
 --   begin;
@@ -211,6 +211,54 @@ begin
 
   select count(*) into n from ventriculos.patients where owner_id = a and alias = 'Cama 6';
   res := res || format(E'29 A''s row is intact at the end: %s\n', n = 1);
+
+  -- ── service role: the cap on questions to Tex ──
+  -- Same shape as above: each phase starts empty and undoes its own marks.
+  begin
+    perform set_config('role', 'service_role', true);
+    n := 0;
+    for i in 1..20 loop
+      if ventriculos.tex_allowed(a) then n := n + 1; end if;
+    end loop;
+    res := res || format(E'30 an account asks Tex 20 times within the hour: %s\n', n = 20);
+    res := res || format(E'31 its question 21 of the hour is refused: %s\n', not ventriculos.tex_allowed(a));
+    res := res || format(E'32 another account still gets its answer: %s\n', ventriculos.tex_allowed(b));
+    raise exception 'undo' using errcode = 'ZZ001';
+  exception when sqlstate 'ZZ001' then null;
+  end;
+
+  begin
+    insert into ventriculos_private.tex_questions (user_id, created_at)
+    select a, now() - interval '5 hours' from generate_series(1, 79);
+    perform set_config('role', 'service_role', true);
+    res := res || format(E'33 question 80 of the day passes (older ones do not count for the hour): %s\n', ventriculos.tex_allowed(a));
+    res := res || format(E'34 question 81 of the day is refused: %s\n', not ventriculos.tex_allowed(a));
+    raise exception 'undo' using errcode = 'ZZ001';
+  exception when sqlstate 'ZZ001' then null;
+  end;
+
+  begin
+    insert into ventriculos_private.tex_questions (user_id, created_at)
+    select gen_random_uuid(), now() - interval '2 hours' from generate_series(1, 600);
+    perform set_config('role', 'service_role', true);
+    res := res || format(E'35 after 600 questions in the day, nobody else gets in: %s\n', not ventriculos.tex_allowed(b));
+    raise exception 'undo' using errcode = 'ZZ001';
+  exception when sqlstate 'ZZ001' then null;
+  end;
+
+  begin
+    insert into ventriculos_private.tex_questions (user_id, created_at)
+    select a, now() - interval '25 hours' from generate_series(1, 700);
+    perform set_config('role', 'service_role', true);
+    v := ventriculos.tex_allowed(a)::text;
+    select count(*) into n from ventriculos_private.tex_questions;
+    res := res || format(E'36 marks older than a day are forgotten and dropped: %s\n', v = 'true' and n = 1);
+    raise exception 'undo' using errcode = 'ZZ001';
+  exception when sqlstate 'ZZ001' then null;
+  end;
+
+  select count(*) into n from ventriculos_private.tex_questions;
+  res := res || format(E'37 the phases left no marks behind: %s\n', n = 0);
   insert into _r values (res);
 end;
 $t$;
@@ -224,4 +272,8 @@ select
   has_function_privilege('anon', 'ventriculos.signup_allowed(text)', 'execute') as anon_limiter,
   has_function_privilege('service_role', 'ventriculos.signup_allowed(text)', 'execute') as service_limiter,
   has_schema_privilege('authenticated', 'ventriculos_private', 'usage') as auth_private_schema,
-  has_table_privilege('authenticated', 'ventriculos_private.signup_attempts', 'select') as auth_attempts;
+  has_table_privilege('authenticated', 'ventriculos_private.signup_attempts', 'select') as auth_attempts,
+  has_function_privilege('authenticated', 'ventriculos.tex_allowed(uuid)', 'execute') as auth_tex,
+  has_function_privilege('anon', 'ventriculos.tex_allowed(uuid)', 'execute') as anon_tex,
+  has_function_privilege('service_role', 'ventriculos.tex_allowed(uuid)', 'execute') as service_tex,
+  has_table_privilege('authenticated', 'ventriculos_private.tex_questions', 'select') as auth_tex_marks;

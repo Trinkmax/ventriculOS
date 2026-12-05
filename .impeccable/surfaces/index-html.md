@@ -5,7 +5,7 @@ primary_target: "index.html"
 related_targets: []
 ---
 
-# Surface brief — ventriculOS app (whole SPA)
+# Surface brief — medicOS app (whole SPA)
 
 **Scope:** the whole installable app: Medir (entry + live result), Resultado, Simulador, Pacientes (list + serial chart), Aprender, Cuenta. **Mode:** Operate.
 

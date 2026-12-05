@@ -40,3 +40,8 @@ export function getCloud(): Promise<Cloud | null> {
 }
 
 export const SIGNUP_FUNCTION = 'ventriculos-signup'
+
+/** Where one of the project's functions answers, for the calls that need to read the reply as it arrives. */
+export const functionEndpoint = (name: string): string | null => (url && key ? `${url}/functions/v1/${name}` : null)
+/** The publishable key, as the header every call to the project carries. */
+export const publishableKey: string = key ?? ''

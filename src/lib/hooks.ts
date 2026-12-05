@@ -45,6 +45,6 @@ export function useNow(everyMs = 30_000): Date {
 
 export function useDocumentTitle(title: string): void {
   useEffect(() => {
-    document.title = title ? `${title} · ventriculOS` : 'ventriculOS · Acoplamiento ventrículo-arterial'
+    document.title = title ? `${title} · medicOS` : 'medicOS · Acoplamiento ventrículo-arterial'
   }, [title])
 }

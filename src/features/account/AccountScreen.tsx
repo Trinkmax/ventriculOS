@@ -262,11 +262,11 @@ function InstallBlock() {
           type="button"
           className="btn btn-action self-start"
           onClick={async () => {
-            if (await promptInstall()) toast('ventriculOS instalada')
+            if (await promptInstall()) toast('medicOS instalada')
           }}
         >
           <Download />
-          Instalar ventriculOS
+          Instalar medicOS
         </button>
       ) : ios ? (
         <ol className="flex flex-col gap-2 text-sm">
@@ -305,6 +305,13 @@ function DataBlock() {
         <p className="mt-0.5 text-sm text-ink-2">
           Solo alias y números: la app no guarda nombre, documento ni historia clínica.
         </p>
+        {cloudConfigured && (
+          <p className="mt-1.5 max-w-[70ch] text-sm text-ink-2">
+            Cuando le preguntás algo a Tex, los valores y la lectura de esa medición viajan a una inteligencia artificial
+            (Claude, de Anthropic) para armar la respuesta. El alias, la cama y tus notas no viajan nunca, y medicOS no
+            guarda las preguntas ni las respuestas.
+          </p>
+        )}
       </div>
       <div className="flex flex-wrap gap-2 px-4 py-3.5">
         <button
@@ -458,7 +465,7 @@ export default function AccountScreen() {
               <Tex pose="ayuda" width={84} className="mt-1" />
               <div className="min-w-0 text-sm text-ink-2">
                 <p>
-                  <strong className="font-[680] text-ink">ventriculOS apoya la decisión, no la toma.</strong> Calcula el
+                  <strong className="font-[680] text-ink">medicOS apoya la decisión, no la toma.</strong> Calcula el
                   acoplamiento ventrículo-arterial izquierdo con el método de latido único y lo lee con la matriz de
                   tratamiento publicada. No indica dosis ni reemplaza el juicio clínico, y no hay ensayos que prueben
                   mejores resultados al guiar la terapia con él.

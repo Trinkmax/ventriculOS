@@ -21,11 +21,11 @@ export async function exportJson(): Promise<number> {
   const data = await exportAll()
   const strip = <T extends { dirty: 0 | 1 }>({ dirty: _dirty, ...rest }: T): Omit<T, 'dirty'> => rest
   download(
-    `ventriculos-${stamp()}.json`,
+    `medicos-${stamp()}.json`,
     'application/json',
     JSON.stringify(
       {
-        app: 'ventriculOS',
+        app: 'medicOS',
         engine: ENGINE_VERSION,
         exportedAt: new Date().toISOString(),
         patients: data.patients.map(strip),
@@ -87,6 +87,6 @@ export async function exportCsv(): Promise<number> {
     ].join(';'),
   )
   // The byte-order mark makes Excel read the accents as UTF-8.
-  download(`ventriculos-${stamp()}.csv`, 'text/csv;charset=utf-8', `﻿${[head.join(';'), ...rows].join('\r\n')}\r\n`)
+  download(`medicos-${stamp()}.csv`, 'text/csv;charset=utf-8', `﻿${[head.join(';'), ...rows].join('\r\n')}\r\n`)
   return assessments.length
 }

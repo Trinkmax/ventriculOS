@@ -1,20 +1,24 @@
-// Builds every shipped raster from the original Tex artwork in brand/tex/.
+// Builds every shipped image: the mascot from the original Tex artwork in
+// brand/tex/, and the logo, icons and favicon from the geometry in logo.mjs.
 // Needs ImageMagick (`magick`) and `cwebp` on PATH. Run with: npm run assets
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { crc32 } from 'node:zlib'
+import { monogram, wordmark } from './logo.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const src = (name) => join(root, 'brand/tex', `${name}.png`)
 const out = (...p) => join(root, 'public', ...p)
+const brand = (...p) => join(root, 'brand/logo', ...p)
 const tmp = join(root, 'node_modules/.tmp/assets')
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: ['ignore', 'ignore', 'inherit'] })
 
 mkdirSync(tmp, { recursive: true })
 mkdirSync(out('tex'), { recursive: true })
 mkdirSync(out('icons'), { recursive: true })
+mkdirSync(brand(), { recursive: true })
 
 const FORM_GREEN = '#0f4a3c'
 const ON_SHELL = '#f2f8f4'
@@ -23,6 +27,7 @@ const ON_SHELL = '#f2f8f4'
 // `impeccable embed-prompt --read` looks for it: a text chunk in PNG, a comment
 // in JPEG, a sidecar next to WebP. None of these images is generated artwork.
 const TEX = "Not generated: the project's existing Tex mascot artwork"
+const LOGO = 'Not generated: the medicOS logo, drawn from the geometry in scripts/logo.mjs'
 const BY = 'by scripts/make-assets.mjs.'
 function provenance(file, text) {
   const path = out(...file.split('/'))
@@ -67,36 +72,78 @@ for (const n of [1, 2, 3]) {
   provenance(`tex/habla-${n}.webp`, `${TEX} (brand/tex/tex-talk-${n}.png), trimmed onto a shared canvas, resized and encoded ${BY}`)
 }
 
-// ── App icons: Tex's face on the form-green ground.
-const face = join(tmp, 'face.png')
-run('magick', [src('tex-talk-1'), '-trim', '+repage', face])
-
-function icon(file, size, faceRatio, { rounded = false } = {}) {
-  const faceW = Math.round(size * faceRatio)
-  const args = [
-    '-size', `${size}x${size}`, `xc:${FORM_GREEN}`,
-    '(', face, '-resize', `${faceW}x${faceW}`, ')',
-    '-gravity', 'center', '-geometry', `+0+${Math.round(size * 0.035)}`, '-composite',
-  ]
-  if (rounded) {
-    const r = Math.round(size * 0.22)
-    args.push(
-      '(', '-size', `${size}x${size}`, 'xc:none', '-fill', 'white',
-      '-draw', `roundrectangle 0,0 ${size - 1},${size - 1} ${r},${r}`, ')',
-      '-alpha', 'set', '-compose', 'DstIn', '-composite',
-    )
-  }
-  // Flat pixel art: a 256-colour palette keeps the icons a fraction of the size.
-  args.push('-strip', '-colors', '256', '-define', 'png:compression-level=9', out('icons', file))
-  run('magick', args)
-  provenance(`icons/${file}`, `${TEX} (the face of brand/tex/tex-talk-1.png), composited on the form-green ground ${BY}`)
+// ── The logo. One set of outlines draws everything: the component the app
+// renders, the files the owner can hand to anyone, the favicon and the icons.
+const path = (mark) => mark.parts.join('')
+/** ImageMagick draw commands that paint a mark `w` wide, its left edge at `x`, centred on `cy`. */
+const paint = (mark, x, cy, w) => {
+  const k = w / mark.width
+  return `fill-rule nonzero translate ${x},${cy} scale ${k},${k} ${mark.parts.map((d) => `path '${d}'`).join(' ')}`
 }
 
-icon('icon-192.png', 192, 0.74, { rounded: true })
-icon('icon-512.png', 512, 0.74, { rounded: true })
-icon('maskable-192.png', 192, 0.56)
-icon('maskable-512.png', 512, 0.56)
-icon('apple-touch-icon.png', 180, 0.72)
+writeFileSync(
+  join(root, 'src/brand/marks.ts'),
+  `// Written by scripts/make-assets.mjs from scripts/logo.mjs. Change the geometry there, then run: npm run assets
+${[
+  ['WORDMARK', wordmark],
+  ['MONOGRAM', monogram],
+]
+  .map(
+    ([name, mark]) =>
+      `export const ${name} = {\n  viewBox: '${mark.viewBox}',\n  width: ${mark.width},\n  height: ${mark.height},\n  d: '${path(mark)}',\n} as const\n`,
+  )
+  .join('')}`,
+)
+
+const svg = (mark, body = '') =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}" width="${mark.width}" height="${mark.height}">${body}<path d="${path(mark)}"/></svg>\n`
+writeFileSync(brand('medicos-wordmark.svg'), svg(wordmark, '<title>medicOS</title>'))
+writeFileSync(brand('medicos-monogram.svg'), svg(monogram, '<title>medicOS</title>'))
+// The same file the other suite logos ship as: black on a clear ground, 1080 wide.
+{
+  const w = 1080 * 4
+  const h = Math.round((w * wordmark.height) / wordmark.width)
+  run('magick', [
+    '-size', `${w}x${h}`, 'xc:none', '-fill', 'black', '-stroke', 'none',
+    '-draw', paint(wordmark, 0, h / 2, w),
+    '-resize', '1080x', '-strip', '-define', 'png:compression-level=9', brand('medicos-wordmark.png'),
+  ])
+}
+
+// The favicon is the icon itself, as vectors.
+{
+  const size = 64
+  const w = size * 0.8
+  const k = w / monogram.width
+  writeFileSync(
+    out('favicon.svg'),
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" rx="14" fill="${FORM_GREEN}"/>` +
+      `<path fill="${ON_SHELL}" transform="translate(${Math.round(((size - w) / 2) * 100) / 100} ${size / 2}) scale(${Math.round(k * 1e5) / 1e5})" d="${path(monogram)}"/></svg>\n`,
+  )
+}
+
+// ── App icons: the monogram on the form-green ground.
+function icon(file, size, ratio, { rounded = false } = {}) {
+  // Drawn at four times the size and reduced, for clean edges.
+  const big = size * 4
+  const w = big * ratio
+  const ground = rounded
+    ? ['xc:none', '-fill', FORM_GREEN, '-draw', `roundrectangle 0,0 ${big - 1},${big - 1} ${Math.round(big * 0.22)},${Math.round(big * 0.22)}`]
+    : [`xc:${FORM_GREEN}`]
+  run('magick', [
+    '-size', `${big}x${big}`, ...ground,
+    '-fill', ON_SHELL, '-stroke', 'none', '-draw', paint(monogram, (big - w) / 2, big / 2, w),
+    '-resize', `${size}x${size}`, '-strip', '-depth', '8', '-define', 'png:compression-level=9', out('icons', file),
+  ])
+  provenance(`icons/${file}`, `${LOGO}, on the form-green ground ${BY}`)
+}
+
+icon('icon-192.png', 192, 0.76, { rounded: true })
+icon('icon-512.png', 512, 0.76, { rounded: true })
+// A launcher may crop these to a circle: the mark stays inside the safe zone.
+icon('maskable-192.png', 192, 0.6)
+icon('maskable-512.png', 512, 0.6)
+icon('apple-touch-icon.png', 180, 0.74)
 icon('favicon-48.png', 48, 0.8, { rounded: true })
 
 // ── Shortcut icons (long-press on the installed app): the same glyph each
@@ -129,14 +176,16 @@ glyph('shortcut-pacientes.png', 'bed-double', [
   'M2 18h20',
 ])
 
-// Social / install preview card.
+// Link preview card: the logo, with Tex beside it.
 run('magick', [
-  '-size', '1200x630', `xc:${FORM_GREEN}`,
-  '(', src('tex'), '-trim', '+repage', '-resize', '420x420', ')',
-  '-gravity', 'East', '-geometry', '+110+0', '-composite',
+  '-size', '2400x1260', `xc:${FORM_GREEN}`,
+  '-fill', ON_SHELL, '-stroke', 'none', '-draw', paint(wordmark, 200, 630, 1160),
+  '-resize', '1200x630',
+  '(', src('tex'), '-trim', '+repage', '-resize', '380x380', ')',
+  '-gravity', 'East', '-geometry', '+100+0', '-composite',
   '-strip', '-quality', '88', out('og.jpg'),
 ])
-provenance('og.jpg', `${TEX} (brand/tex/tex.png), composited on the form-green ground ${BY}`)
+provenance('og.jpg', `${LOGO}, with ${TEX.replace('Not generated: ', '')} (brand/tex/tex.png), on the form-green ground ${BY}`)
 
 rmSync(tmp, { recursive: true, force: true })
 console.log('assets ok')

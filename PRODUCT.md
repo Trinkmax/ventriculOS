@@ -42,13 +42,15 @@ No devuelve solo un número: devuelve el fenotipo y las pocas piezas a mover ("t
 - Fenotipos y orientación terapéutica según el enfoque de Guarracino y Pinsky (BEAT) y Balan 2026. Es un marco fisiológico: no hay ensayos aleatorizados de terapia guiada por acoplamiento, y la app lo dice.
 - Sugiere direcciones ("considerar…"), nunca dosis ni órdenes.
 - No guarda datos que identifiquen al paciente: alias o número de cama.
+- Preguntale a Tex (IA): con cuenta y conexión, el médico pregunta sobre la medición o la evolución que tiene en pantalla. Responde Claude (API de Anthropic) desde una función del servidor, solo con lo que la app calculó y con las fuentes de `src/engine/evidence.ts`, citándolas; no da dosis. Viajan los valores y la lectura; nunca el alias, la cama ni las notas. El cálculo, la lectura y las piezas a mover siguen saliendo del motor determinista: no dependen de la IA y funcionan sin conexión.
 - Idioma: español rioplatense (voseo). Abreviaturas que usan los médicos: PAS, PAD, PAM, VS, FEVI, TSVI, VTI, FC, Ea, Ees.
-- Fuera de alcance por ahora, mencionado como futuro en la reunión: otros protocolos ecográficos (congestión venosa), carga automática de datos, análisis con IA.
-- Sin decidir: compartir pacientes entre colegas de una misma unidad; asistente conversacional.
+- Fuera de alcance por ahora, mencionado como futuro en la reunión: otros protocolos ecográficos (congestión venosa), carga automática de datos.
+- Sin decidir: compartir pacientes entre colegas de una misma unidad.
 
 ## Brand Commitments
 
-- Nombre: ventriculOS (familia "OS" del estudio: textOS, clinicOS, workOS).
+- Nombre: medicOS (familia "OS" del estudio: textOS, clinicOS, workOS).
+- Logo: la palabra "medicOS" con la construcción del resto de la suite (minúsculas geométricas y "OS" en mayúscula, con la S angular abrazando a la O). Es geometría propia (`scripts/logo.mjs`); el ícono de la app es el monograma "mOS". Tex es la mascota, no el logo.
 - Mascota: Tex — personaje pixel-art, burbuja de diálogo azul con cara crema, gorra verde y zapatillas verdes. Assets originales en `public/tex/`. Tex acompaña y explica; no decora ni interrumpe la tarea.
 - Voz: un colega claro que va al grano. Sin jerga de marketing.
 

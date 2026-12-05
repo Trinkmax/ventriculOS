@@ -12,7 +12,9 @@ import { compare } from '@/engine/trend.ts'
 import { cn } from '@/lib/cn.ts'
 import { useDocumentTitle, useNow, useWide } from '@/lib/hooks.ts'
 import { Screen } from '@/shell/AppShell.tsx'
+import { seriesContext, suggestions } from '@/tex/ask.ts'
 import { Tex, TexSays } from '@/tex/Tex.tsx'
+import { AskTex } from '@/tex/TexChat.tsx'
 import { Chip } from '@/ui/controls.tsx'
 import { Sheet } from '@/ui/Sheet.tsx'
 
@@ -302,9 +304,18 @@ export default function PatientScreen() {
             )}
 
             <section className="mt-6" aria-labelledby="evolucion">
-              <h2 id="evolucion" className="text-lg">
-                Evolución
-              </h2>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <h2 id="evolucion" className="text-lg">
+                  Evolución
+                </h2>
+                {valid.length >= 2 && (
+                  <AskTex
+                    about="la evolución de este paciente"
+                    questions={suggestions({ series: true })}
+                    context={() => seriesContext({ assessments: entries, scenario: patient.scenario })}
+                  />
+                )}
+              </div>
               <div className="sheet mt-3 p-3.5">
                 <FlowSheet entries={entries} />
               </div>

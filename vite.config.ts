@@ -46,8 +46,8 @@ export default defineConfig({
       includeManifestIcons: false,
       manifest: {
         id: '/',
-        name: 'ventriculOS · Acoplamiento ventrículo-arterial',
-        short_name: 'ventriculOS',
+        name: 'medicOS · Acoplamiento ventrículo-arterial',
+        short_name: 'medicOS',
         description:
           'Acoplamiento ventrículo-arterial al pie de la cama: Ea, Ees, fenotipo y qué mover, en menos de un minuto.',
         lang: 'es-AR',

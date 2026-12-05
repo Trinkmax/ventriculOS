@@ -1,5 +1,5 @@
 {
-  "name": "ventriculos",
+  "name": "medicos",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "oxlint",
-    "assets": "node scripts/make-assets.mjs"
+    "assets": "node scripts/make-assets.mjs",
+    "tex": "node --experimental-strip-types scripts/make-tex-knowledge.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

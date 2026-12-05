@@ -197,6 +197,7 @@ export default function EntryScreen() {
             checks={computed.checks}
             previous={previous}
             measuredAt={entry.measuredAt}
+            scenario={patient?.scenario}
           />
         </div>
 

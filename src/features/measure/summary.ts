@@ -32,7 +32,7 @@ export function summaryText(o: {
   if (c.hypoperfusion) lines.push('Con signos de hipoperfusión.')
   if (moves.length > 0) lines.push(`A considerar: ${moves.join('; ')}.`)
   lines.push(
-    'Método de latido único (Chen 2001), cortes de la matriz de Pinsky y Guarracino 2023. Calculado con ventriculOS: orientación fisiológica, no indicación.',
+    'Método de latido único (Chen 2001), cortes de la matriz de Pinsky y Guarracino 2023. Calculado con medicOS: orientación fisiológica, no indicación.',
   )
   return lines.join('\n')
 }

@@ -1,5 +1,5 @@
 ---
-name: ventriculOS
+name: medicOS
 description: La hoja de evolución de terapia intensiva, calculada. Seis datos, fenotipo y palancas.
 colors:
   # Día (:root). Las claves son los nombres de las variables CSS de src/styles/index.css.
@@ -328,13 +328,13 @@ components:
     padding: "0.75rem 0.875rem"
 ---
 
-# Design System: ventriculOS
+# Design System: medicOS
 
 ## Overview
 
 **Creative North Star: "La hoja de evolución, calculada"**
 
-ventriculOS es la planilla impresa de terapia intensiva y el registro de anestesia, pero la hoja contesta. Un armazón verde de formulario a plena fuerza (riel a la izquierda en pantallas anchas; encabezado y barra de pestañas en el teléfono) rodea áreas de trabajo de papel blanco frío. El texto va en tinta verde-negra de formulario. Los datos se escriben con dos biromes: rojo arterial para Ea y presiones, azul para Ees; el cociente y la evolución del paciente van en la tinta del formulario. Hay un único color que se puede apretar, el verde de la gorra de Tex.
+medicOS es la planilla impresa de terapia intensiva y el registro de anestesia, pero la hoja contesta. Un armazón verde de formulario a plena fuerza (riel a la izquierda en pantallas anchas; encabezado y barra de pestañas en el teléfono) rodea áreas de trabajo de papel blanco frío. El texto va en tinta verde-negra de formulario. Los datos se escriben con dos biromes: rojo arterial para Ea y presiones, azul para Ees; el cociente y la evolución del paciente van en la tinta del formulario. Hay un único color que se puede apretar, el verde de la gorra de Tex.
 
 La densidad es la de un formulario: celdas fijas unidas por filetes de 1 px, etiquetas angostas en mayúsculas, cifras tabulares que se resuelven en su lugar sin mover nada. La profundidad es casi nula; la jerarquía la dan el filete, el peso de la tinta y el tamaño de la cifra. Tex, la mascota pixel-art del estudio, anota al margen dentro de su propio globo de marco escalonado y es el único elemento que conserva su estética propia.
 
@@ -464,8 +464,8 @@ Son las casillas de opción del formulario, no pastillas.
 - **Interruptor y deslizador:** el interruptor de ajustes (48×28 px) se enciende en `action` con borde `action-edge`; el deslizador del simulador es un filete de 4 px en `rule-strong` con perilla redonda de 1.75rem en `action`.
 
 ### Navigation
-- **Riel (≥64rem):** 232 px, fondo `shell`. Marca arriba (cara de Tex de 40 px y el nombre: "ventricul" en peso 480 y "OS" en 800). Ítems de 44 px de alto con ícono de trazo de 1.125rem, texto en peso 560 y `on-shell-dim`; hover `shell-hi`; activo fondo `shell-lo`, texto `on-shell`, trazo del ícono más grueso y una barra vertical de 3 px en `action`. Abajo, tras un filete `shell-rule`, el estado de sincronización que lleva a la cuenta y el botón de tema.
-- **Teléfono:** encabezado `shell` de 56 px con la cara de Tex o el botón de volver, el nombre (o el selector de paciente) y botones `.btn-shell` de ícono; barra inferior `shell` de 60 px con tres pestañas de ícono de 1.375rem y texto de 0.75rem en peso 620, la activa con una barra superior de 40×3 px en `action`.
+- **Riel (≥64rem):** 232 px, fondo `shell`. Marca arriba: el logo de medicOS (`Logo`, 26 px de alto) en `on-shell`. Ítems de 44 px de alto con ícono de trazo de 1.125rem, texto en peso 560 y `on-shell-dim`; hover `shell-hi`; activo fondo `shell-lo`, texto `on-shell`, trazo del ícono más grueso y una barra vertical de 3 px en `action`. Abajo, tras un filete `shell-rule`, el estado de sincronización que lleva a la cuenta y el botón de tema.
+- **Teléfono:** encabezado `shell` de 56 px con el logo (20 px de alto) o el botón de volver; en Medir el logo se acorta al monograma "mOS" (16 px) para dejarle lugar al selector de paciente, y botones `.btn-shell` de ícono; barra inferior `shell` de 60 px con tres pestañas de ícono de 1.375rem y texto de 0.75rem en peso 620, la activa con una barra superior de 40×3 px en `action`.
 - Los íconos son de trazo (lucide), 2 de grosor y 2.4 en el ítem activo.
 
 ### Bloque de celdas
@@ -479,8 +479,13 @@ Hoja de evolución, plano presión-volumen, mapa de fenotipos y escala de acople
 
 La hoja de evolución es la firma: una columna por medición rayada a todo el ancho (las vacías llevan su número y esperan), sistólica y diastólica como carets unidos por el tallo de presión de pulso en rojo arterial, Ea y Ees debajo, Ea/Ees en tinta sobre la banda de acople, y las intervenciones como banderas con letra (cuadro de tinta de 16 px, radio 3, línea punteada). Las mediciones se numeran; las banderas llevan letras para no competir con esa serie. Una medición anulada no desaparece: queda en gris, tachada. La columna seleccionada se marca con un fondo `surface-3`. Al guardar, el tallo nuevo se dibuja una vez (520 ms).
 
+### Logo
+El logo es la palabra "medicOS" con la construcción del resto de la suite OS: minúsculas de un solo círculo y un solo trazo, y un "OS" en mayúsculas donde la O es un anillo y la S una banda angular que la abraza a distancia constante. Es geometría (`scripts/logo.mjs`), no una fuente: de ahí salen el componente `Logo`, el monograma "mOS" (`Monogram`), el favicon, los íconos de la app y los archivos de `brand/logo/`. Va siempre en una sola tinta, la del fondo donde está (`on-shell` sobre el armazón, `ink` sobre papel); no lleva el verde de acción ni las tintas de dato. Tex es la mascota, no el logo: no aparece en íconos ni en la marca del armazón.
+
 ### Tex
 La mascota es un ráster pixel-art propio del estudio (`public/tex/`, con su procedencia registrada por archivo). Aparece como cara (36–52 px, parpadea cada tanto) o en pose de cuerpo entero (84–148 px) en estados vacíos, bienvenida y errores. Habla en `.tex-bubble`: sin radio, marco escalonado de 3 px en `tex-edge` con base de 6 px en `tex-shadow`, cola en rombo, texto de 0.875rem en peso 500; fondo blanco de día, azul profundo de noche, con tonos `celebrate`, `warn` e `info`. Se mueve en cuadros escalonados (`steps()`), nunca con curvas suaves; el texto que tipea está completo desde el inicio para lectores de pantalla y un toque lo termina.
+
+**Preguntale a Tex.** La puerta es una opción punteada ("Preguntarle a Tex") debajo de su globo, en la lectura de una medición y junto al título de la evolución. Abre una hoja (desde abajo en el teléfono, panel lateral en escritorio) donde la pregunta del médico va rotulada con `label-form` y la respuesta se escribe en el globo de Tex mientras llega. Las fuentes que cita se leen como "(Chen 2001)" dentro del texto y, debajo del globo, un desplegable muestra la cita completa de cada una con su enlace. Mientras espera, tres píxeles se encienden en cuadros (`.tex-wait`); los avisos (sin conexión, tope de preguntas, respuesta cortada) usan el tono `warn` del globo. El campo para escribir y su botón quedan fijos al pie de la hoja; el botón de enviar pasa a ser el de detener mientras Tex contesta.
 
 ## Do's and Don'ts
 
